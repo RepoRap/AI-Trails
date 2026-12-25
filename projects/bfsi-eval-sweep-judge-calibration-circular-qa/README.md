@@ -89,6 +89,7 @@ Each assistant version gets one release configuration on the test data. Asking a
 ## Limits
 
 - The correction cannot detect that its own assumption has broken. No check in this project does either.
+- More labels do not fix a small mismatch between calibration and test data. With 600 labels per class the tuned judge's interval coverage slips to 92-93%, because the narrower interval no longer hides that mismatch.
 - The interval is approximate. It is least reliable with few labels or a judge close to 0% or 100% on either error rate.
 - Answers come from templates, and each label treats answers as independent. Real answers cluster by document, which widens the true uncertainty.
 - The paper's authors have not reviewed this implementation.
