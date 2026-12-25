@@ -30,7 +30,7 @@ LOCKDOWN = [
     "--rm",
     "--network=none",
     "--read-only",
-    "--tmpfs=/tmp:size=256m,nosuid",
+    "--tmpfs=/tmp:size=256m,nosuid,mode=1777",
     "--user=65534:65534",
     "--cap-drop=ALL",
     "--security-opt=no-new-privileges:true",
