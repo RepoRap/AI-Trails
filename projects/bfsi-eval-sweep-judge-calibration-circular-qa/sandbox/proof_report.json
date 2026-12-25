@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-25T08-43Z-bfsi-eval-sweep-judge-calibration-circular-qa",
+  "generated_at_utc": "2026-12-25T08:43:45Z",
+  "layout_mode": "monorepo",
+  "target_repo": "RepoRap/AI-Trails",
+  "project_path": "projects/bfsi-eval-sweep-judge-calibration-circular-qa",
+  "five_axis_profile": {
+    "domain": "BFSI",
+    "run_type": "R6 Offline Eval & Judge Calibration Sweep",
+    "primary_concept": "Calibration & Reliability",
+    "secondary_concept": "Structured Output & Citation Grounding",
+    "tracking": "T1 Experiment & Run Tracking Registry",
+    "innovation_id": "inn-2026w52-judge-corrected-assurance-ci",
+    "source_url": "https://arxiv.org/abs/2612.25066"
+  },
+  "isolation_tier": "container_network_none",
+  "base_image": {
+    "name": "local/python-host-base:3.13",
+    "note": "minimal image imported from the build host's Python 3.13; Docker Hub was not reachable"
+  },
+  "fidelity_tier": "mock_local",
+  "code_tree_sha": "f8f2fd505ede2e11a022e81803f860689d579c039ebb84409e20ef7dd7afeb2a",
+  "dataset_manifest_sha256": "b11c633ebb811b2b7d3da0ddde27f1cd64bc3a469036a69dfdb05ee70c0e6a4d",
+  "benchmark_results_sha256": "a985cff7991c4339e875227fe7950887f171207b9726f9ff6b23537245e39232",
+  "layers": {
+    "L1": {
+      "title": "clean-room build and isolation probe",
+      "status": "PASS",
+      "seconds": 0.4,
+      "probe": "isolated"
+    },
+    "L2": {
+      "title": "lint, types, static guard",
+      "status": "PASS",
+      "seconds": 4.3
+    },
+    "L3": {
+      "title": "fresh export matches working tree",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "L4": {
+      "title": "tests, dataset hashes, determinism",
+      "status": "PASS",
+      "seconds": 7.8,
+      "pytest": "35 passed"
+    },
+    "L5": {
+      "title": "mutation canaries",
+      "status": "PASS",
+      "seconds": 9.6
+    },
+    "L6": {
+      "title": "command-line lifecycle and faults",
+      "status": "PASS",
+      "seconds": 3.2,
+      "checks": 12
+    },
+    "L7": {
+      "title": "control against treatment benchmark",
+      "status": "PASS",
+      "seconds": 50.5
+    },
+    "L8": {
+      "title": "receipt and README consistency",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  },
+  "mutation_canaries": [
+    {
+      "name": "crash_no_longer_blocks",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "calibration_variance_dropped",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "citation_check_skipped",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "test_lock_removed",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "gate_reads_test_labels",
+      "axis": "leakage",
+      "status": "KILLED"
+    },
+    {
+      "name": "gate_uses_point_estimate",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "false_positive_rate_ignored",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "redaction_bypassed",
+      "axis": "telemetry",
+      "status": "KILLED"
+    }
+  ],
+  "kill_rate": 1.0,
+  "innovation_delta": {
+    "verdict": "APPLIED_TRADEOFF",
+    "verdict_original_rule": "APPLIED_REGRESSED",
+    "control_metrics": {
+      "control_worst_false_release": 0.0,
+      "control_power_at_0.95": 0.0,
+      "control_shifted_worst_false_release": 0.0,
+      "control_min_coverage": 0.0
+    },
+    "treatment_metrics": {
+      "treatment_worst_false_release": 0.0185,
+      "treatment_power_at_0.95": 0.7675,
+      "treatment_shifted_worst_false_release": 0.85,
+      "treatment_min_coverage": 0.948
+    }
+  },
+  "tracking_artifacts_verified": true,
+  "resource_usage": {
+    "peak_rss_mb": 66.3,
+    "first_run_s": 0.47
+  },
+  "determinism_check": {
+    "matched": true,
+    "sha256": "88c1235397b29ce5d3ab1467c9f7ed844796b5678820d3b2de87f6cba2b79ff2"
+  },
+  "verdict": "PASS"
+}

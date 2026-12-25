@@ -14,6 +14,24 @@ Everything here is synthetic. The judge is a simple word-overlap checker, not an
 2,000 simulated release decisions per cell, 2,000 judged answers and 150 human labels per class in each.
 
 <!-- RESULTS:START -->
+| Judge setting | Measure | Control: raw rate | Treatment: corrected |
+|---|---|---|---|
+| tuned | False releases, worst case at or below the bar | 0.0% | 1.8% |
+| tuned | Good system (95% grounded) released | 0.0% | 76.8% |
+| tuned | **False releases when the error mix shifts** | 0.0% | 85.0% |
+| tuned | Lowest 95% interval coverage | 0.0% | 94.8% |
+| lenient | False releases, worst case at or below the bar | 100.0% | 3.9% |
+| lenient | Good system (95% grounded) released | 100.0% | 100.0% |
+| lenient | **False releases when the error mix shifts** | 100.0% | 100.0% |
+| lenient | Lowest 95% interval coverage | 0.0% | 94.8% |
+
+Human labels per class against the chance of releasing a 95% grounded system (tuned judge):
+
+| Labels per class | 50 | 100 | 150 | 300 | 600 |
+|---|---|---|---|---|---|
+| Released | 21.1% | 55.4% | 77.0% | 97.1% | 99.9% |
+
+Verdict: `APPLIED_TRADEOFF`. Under the rule first written in the spec it would be `APPLIED_REGRESSED`; see SPEC.md section 7.
 <!-- RESULTS:END -->
 
 - **tuned** is the default judge threshold, chosen on training data. It is harsh on paraphrases, so the raw rate reads low and the uncorrected gate blocks good systems.
