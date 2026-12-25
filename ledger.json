@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "run_id": "2026-12-25T08-43Z-bfsi-eval-sweep-judge-calibration-circular-qa",
+    "status": "PUBLISHED",
+    "started_date_local": "2026-12-25",
+    "schedule_timezone": "Asia/Kolkata",
+    "alternate_day_mode": "elapsed_days",
+    "next_eligible_build_date": "2026-12-27",
+    "layout_mode": "monorepo",
+    "project_slug": "bfsi-eval-sweep-judge-calibration-circular-qa",
+    "target_url": "https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-eval-sweep-judge-calibration-circular-qa",
+    "created_at_utc": "2026-12-25T08:43:45Z",
+    "domain": "BFSI",
+    "run_type": "Offline Eval & Judge Calibration Sweep",
+    "workflow": "Regulatory circular Q&A release gate",
+    "primary_concept": "Calibration & Reliability",
+    "secondary_concepts": [
+      "Structured Output & Citation Grounding"
+    ],
+    "tracking_optimization": "T1: Experiment & Run Tracking Registry",
+    "innovation_id": "inn-2026w52-judge-corrected-assurance-ci",
+    "innovation_verdict": "APPLIED_TRADEOFF",
+    "fidelity_tier": "mock_local",
+    "isolation_tier": "container_network_none",
+    "sandbox_verdict": "PASS",
+    "sandbox_layers_passed": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8"
+    ],
+    "mutation_canaries_killed": 8,
+    "mutation_canaries_total": 8,
+    "code_tree_sha": "f8f2fd505ede2e11a022e81803f860689d579c039ebb84409e20ef7dd7afeb2a",
+    "proof_report_url": "https://github.com/RepoRap/AI-Trails/blob/main/projects/bfsi-eval-sweep-judge-calibration-circular-qa/sandbox/proof_report.json",
+    "determinism_matched": true,
+    "peak_rss_mb": 66.3,
+    "key_metrics": {
+      "tuned_control_worst_false_release": 0.0,
+      "tuned_control_power_at_0.95": 0.0,
+      "tuned_control_shifted_worst_false_release": 0.0,
+      "tuned_treatment_worst_false_release": 0.0185,
+      "tuned_treatment_power_at_0.95": 0.7675,
+      "tuned_treatment_shifted_worst_false_release": 0.85,
+      "lenient_control_worst_false_release": 1.0,
+      "lenient_control_power_at_0.95": 1.0,
+      "lenient_control_shifted_worst_false_release": 1.0,
+      "lenient_treatment_worst_false_release": 0.0385,
+      "lenient_treatment_power_at_0.95": 1.0,
+      "lenient_treatment_shifted_worst_false_release": 1.0,
+      "treatment_min_coverage": 0.948,
+      "control_p95_us": 1.48,
+      "treatment_p95_us": 1.83
+    },
+    "ci_status": "passed",
+    "ci_urls": [
+      "https://github.com/RepoRap/AI-Trails/actions/runs/51757565136",
+      "https://github.com/RepoRap/AI-Trails/actions/runs/51757565027"
+    ],
+    "notes": "Correction works when judge error rates transfer from calibration to evaluation, and fails without warning when the error mix shifts (85% false releases with the tuned judge). The verdict rule was amended after the first smoke run and before the benchmark; the original rule gives APPLIED_REGRESSED. Local receipt used a base image imported from the host because Docker Hub was blocked; CI reproduced it on python:3.12-slim."
+  }
+]

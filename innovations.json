@@ -16,7 +16,7 @@
       "source_date": "2026-12-15",
       "supersedes": null,
       "score": 10,
-      "status": "QUEUED",
+      "status": "APPLIED_TRADEOFF",
       "feasibility_tier": "native_cpu",
       "compatible_domains": [
         "BFSI",
@@ -36,9 +36,43 @@
       "treatment_definition": "Release gate on the corrected rate with calibration uncertainty in the interval",
       "expected_tradeoff": "Fewer unsafe releases; wider intervals mean more inconclusive results and more human labels.",
       "suggested_mutation_canary": "Drop the calibration variance terms, or gate on the point estimate -> false-release test must fail.",
-      "applied_targets": [],
-      "empirical_verdict": null,
-      "measured_delta": null
+      "applied_targets": [
+        "https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-eval-sweep-judge-calibration-circular-qa"
+      ],
+      "empirical_verdict": "APPLIED_TRADEOFF",
+      "measured_delta": {
+        "false_release_worst": {
+          "tuned": [
+            0.0,
+            0.0185
+          ],
+          "lenient": [
+            1.0,
+            0.0385
+          ]
+        },
+        "power_at_0.95": {
+          "tuned": [
+            0.0,
+            0.7675
+          ],
+          "lenient": [
+            1.0,
+            1.0
+          ]
+        },
+        "shifted_false_release_worst": {
+          "tuned": [
+            0.0,
+            0.85
+          ],
+          "lenient": [
+            1.0,
+            1.0
+          ]
+        },
+        "format": "[control, treatment]"
+      }
     },
     {
       "id": "inn-2026w52-execution-bound-permits",

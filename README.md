@@ -4,7 +4,11 @@ AI Tools Explored for BFSI and HealthTech Vertical for Interpretability
 <!-- AI-TRAILS:PORTFOLIO:START -->
 ## Portfolio
 
-No published builds yet.
+| Date | Project | Domain | Innovation | Result | CI |
+|---|---|---|---|---|---|
+| 2026-12-25 | [bfsi-eval-sweep-judge-calibration-circular-qa](https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-eval-sweep-judge-calibration-circular-qa) | BFSI | `inn-2026w52-judge-corrected-assurance-ci` | APPLIED_TRADEOFF | passed |
+
+All data in every project is synthetic.
 <!-- AI-TRAILS:PORTFOLIO:END -->
 
 <!-- AI-TRAILS:INNOVATIONS:START -->
@@ -14,7 +18,7 @@ Latest digest: [innovation_digest/2026-W52.md](innovation_digest/2026-W52.md)
 
 | Innovation | Pillar | Score | Status |
 |---|---|---|---|
-| [Corrected LLM-judge rates with propagated calibration uncertainty](https://arxiv.org/abs/2612.25066) | Evaluation & LLM-as-a-Judge | 10 | QUEUED |
+| [Corrected LLM-judge rates with propagated calibration uncertainty](https://arxiv.org/abs/2612.25066) | Evaluation & LLM-as-a-Judge | 10 | APPLIED_TRADEOFF |
 | [Execution-Bound Delegation: single-use permits tied to one canonical tool call](https://arxiv.org/abs/2612.00103) | Harness, Context & Protocols | 9 | QUEUED |
 | [Surplus: semantic-cache threshold driven by an error-budget ledger](https://arxiv.org/abs/2611.02498) | Inference Efficiency | 8 | QUEUED |
 | [Monitoring-by-betting: e-detector for shifts in unstructured streams](https://arxiv.org/abs/2610.17399) | Observability, Drift & Auto-Optimization | 8 | QUEUED |
