@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI-Trails build ledger",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["run_id", "status", "started_date_local", "schedule_timezone", "created_at_utc", "domain", "run_type", "innovation_id", "notes"],
+    "properties": {
+      "run_id": {"type": "string"},
+      "status": {"enum": ["PUBLISHED", "FAILED_ABORTED", "QUARANTINED"]},
+      "started_date_local": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+      "schedule_timezone": {"type": "string"},
+      "created_at_utc": {"type": "string"},
+      "domain": {"enum": ["BFSI", "HealthTech"]},
+      "ci_status": {"enum": ["passed", "failed", "pending_timeout"]},
+      "target_url": {"type": "string", "pattern": "^https://[^\\s\\[\\]()]+$"},
+      "proof_report_url": {"type": "string", "pattern": "^https://[^\\s\\[\\]()]+$"}
+    },
+    "if": {"properties": {"status": {"const": "PUBLISHED"}}},
+    "then": {"required": ["project_slug", "target_url", "sandbox_verdict", "sandbox_layers_passed", "code_tree_sha", "proof_report_url", "ci_status"], "properties": {"sandbox_verdict": {"const": "PASS"}}}
+  }
+}
