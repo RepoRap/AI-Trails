@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "items_per_kind": 400,
+  "kinds": [
+    "verbatim",
+    "paraphrase",
+    "verbose",
+    "number_swap",
+    "unit_swap",
+    "entity_swap",
+    "negation_flip",
+    "unsupported_addition",
+    "wrong_citation",
+    "malformed",
+    "dangling_citation"
+  ],
+  "synthetic": true,
+  "splits": {
+    "train": {
+      "items": 4400,
+      "sha256": "87d5cbb844629f7474663c9e83f856a5695ec22f43f19737b58bf9a14f2c7682"
+    },
+    "val": {
+      "items": 4400,
+      "sha256": "8c0c502bedcba01abec3fe5e70bee5c9a77b29780606d9795b53e77a7b0a04c4"
+    },
+    "test": {
+      "items": 4400,
+      "sha256": "e32046c3e8f28d56d081a36feb3f74b38281e740bbe0cea05a08976df3d39cee"
+    }
+  },
+  "split_overlap": 0
+}

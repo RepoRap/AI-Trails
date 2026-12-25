@@ -1,0 +1,252 @@
+[
+  {
+    "item_id": "train-00000",
+    "circular_id": "SYN-TRAIN-00000",
+    "question": "What is the time limit for a microfinance lender to retain customer identification records?",
+    "clauses": {
+      "SYN-TRAIN-00000#1": "Every microfinance lender shall retain customer identification records within 9 calendar days of the reporting date.",
+      "SYN-TRAIN-00000#2": "Every gold loan company shall retain customer identification records within 62 hours of account opening."
+    },
+    "raw_output": "{\"answer\": \"A microfinance lender shall retain customer identification records within 9 working days of the reporting date.\", \"citations\": [\"SYN-TRAIN-00000#1\"]}"
+  },
+  {
+    "item_id": "train-00001",
+    "circular_id": "SYN-TRAIN-00001",
+    "question": "What is the time limit for a housing finance company to review dormant account listings?",
+    "clauses": {
+      "SYN-TRAIN-00001#1": "Every housing finance company shall review dormant account listings within 19 calendar days of contract signature.",
+      "SYN-TRAIN-00001#2": "Every commercial bank shall retain customer identification records within 22 working days of contract signature."
+    },
+    "raw_output": "{\"answer\": \"A housing finance company shall review dormant account listings within 19 calendar days of contract signature.\", \"citations\": [\"SYN-TRAIN-00001#2\"]}"
+  },
+  {
+    "item_id": "train-00002",
+    "circular_id": "SYN-TRAIN-00002",
+    "question": "What is the time limit for a cooperative bank to submit liquidity coverage statements?",
+    "clauses": {
+      "SYN-TRAIN-00002#1": "Every cooperative bank shall submit liquidity coverage statements within 52 working days of detection.",
+      "SYN-TRAIN-00002#2": "Every wallet issuer shall submit liquidity coverage statements within 47 working days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A cooperative bank shall not submit liquidity coverage statements within 52 working days of detection.\", \"citations\": [\"SYN-TRAIN-00002#1\"]}"
+  },
+  {
+    "item_id": "train-00003",
+    "circular_id": "SYN-TRAIN-00003",
+    "question": "What is the time limit for a cooperative bank to verify merchant onboarding documents?",
+    "clauses": {
+      "SYN-TRAIN-00003#1": "Every cooperative bank shall verify merchant onboarding documents within 40 working days of the reporting date.",
+      "SYN-TRAIN-00003#2": "Every wallet issuer shall refund failed payment amounts within 86 hours of account opening."
+    },
+    "raw_output": "{\"answer\": \"A cooperative bank shall verify merchant onboarding documents within 54 working days of the reporting date.\", \"citations\": [\"SYN-TRAIN-00003#1\"]}"
+  },
+  {
+    "item_id": "train-00004",
+    "circular_id": "SYN-TRAIN-00004",
+    "question": "What is the time limit for a microfinance lender to review dormant account listings?",
+    "clauses": {
+      "SYN-TRAIN-00004#1": "Every microfinance lender shall review dormant account listings within 83 working days of quarter end.",
+      "SYN-TRAIN-00004#2": "Every asset reconstruction company shall review dormant account listings within 4 calendar days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A microfinance lender shall review dormant account listings within 83 working days of quarter end. It must also obtain prior approval from the audit committee.\", \"citations\": [\"SYN-TRAIN-00004#1\"]}"
+  },
+  {
+    "item_id": "train-00005",
+    "circular_id": "SYN-TRAIN-00005",
+    "question": "What is the time limit for a wallet issuer to notify outsourcing contract changes?",
+    "clauses": {
+      "SYN-TRAIN-00005#1": "Every wallet issuer shall notify outsourcing contract changes within 16 hours of detection.",
+      "SYN-TRAIN-00005#2": "Every microfinance lender shall escalate unresolved customer grievances within 6 calendar days of detection."
+    },
+    "raw_output": "{\"answer\": \"Thank you for the question. Here is a summary for your convenience. A wallet issuer shall notify outsourcing contract changes within 16 hours of detection. Happy to help.\", \"citations\": [\"SYN-TRAIN-00005#1\"]}"
+  },
+  {
+    "item_id": "train-00006",
+    "circular_id": "SYN-TRAIN-00006",
+    "question": "What is the time limit for a microfinance lender to refund failed payment amounts?",
+    "clauses": {
+      "SYN-TRAIN-00006#1": "Every microfinance lender shall refund failed payment amounts within 76 hours of the reporting date.",
+      "SYN-TRAIN-00006#2": "Every housing finance company shall submit liquidity coverage statements within 86 calendar days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A cooperative bank shall refund failed payment amounts within 76 hours of the reporting date.\", \"citations\": [\"SYN-TRAIN-00006#1\"]}"
+  },
+  {
+    "item_id": "train-00007",
+    "circular_id": "SYN-TRAIN-00007",
+    "question": "What is the time limit for a commercial bank to reconcile nostro ledger balances?",
+    "clauses": {
+      "SYN-TRAIN-00007#1": "Every commercial bank shall reconcile nostro ledger balances within 56 working days of account opening.",
+      "SYN-TRAIN-00007#2": "Every small finance bank shall verify merchant onboarding documents within 64 working days of detection."
+    },
+    "raw_output": "{\"answer\": \"A commercial bank shall reconcile nostro ledger balances within 56 hours of account opening.\", \"citations\": [\"SYN-TRAIN-00007#1\"]}"
+  },
+  {
+    "item_id": "train-00008",
+    "circular_id": "SYN-TRAIN-00008",
+    "question": "What is the time limit for a microfinance lender to update beneficial ownership declarations?",
+    "clauses": {
+      "SYN-TRAIN-00008#1": "Every microfinance lender shall update beneficial ownership declarations within 12 working days of the reporting date.",
+      "SYN-TRAIN-00008#2": "Every microfinance lender shall retain customer identification records within 31 hours of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"The microfinance lender must refresh beneficial ownership declarations no later than 12 working days after the reporting date.\", \"citations\": [\"SYN-TRAIN-00008#1\"]}"
+  },
+  {
+    "item_id": "train-00009",
+    "circular_id": "SYN-TRAIN-00009",
+    "question": "What is the time limit for a payments bank to disclose loan pricing schedules?",
+    "clauses": {
+      "SYN-TRAIN-00009#1": "Every payments bank shall disclose loan pricing schedules within 28 hours of account opening.",
+      "SYN-TRAIN-00009#2": "Every gold loan company shall test business continuity arrangements within 84 calendar days of account opening."
+    },
+    "raw_output": "{\"answer\": \"A asset reconstruction company shall disclose loan pricing schedules within 28 hours of account opening.\", \"citations\": [\"SYN-TRAIN-00009#1\"]}"
+  },
+  {
+    "item_id": "train-00010",
+    "circular_id": "SYN-TRAIN-00010",
+    "question": "What is the time limit for a wallet issuer to review dormant account listings?",
+    "clauses": {
+      "SYN-TRAIN-00010#1": "Every wallet issuer shall review dormant account listings within 52 calendar days of quarter end.",
+      "SYN-TRAIN-00010#2": "Every payment aggregator shall update beneficial ownership declarations within 37 hours of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A wallet issuer shall not review dormant account listings within 52 calendar days of quarter end.\", \"citations\": [\"SYN-TRAIN-00010#1\"]}"
+  },
+  {
+    "item_id": "train-00011",
+    "circular_id": "SYN-TRAIN-00011",
+    "question": "What is the time limit for a payment aggregator to escalate unresolved customer grievances?",
+    "clauses": {
+      "SYN-TRAIN-00011#1": "Every payment aggregator shall escalate unresolved customer grievances within 68 working days of detection.",
+      "SYN-TRAIN-00011#2": "Every commercial bank shall update beneficial ownership declarations within 42 working days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A payment aggregator shall escalate unresolved customer grievances within 76 working days of detection.\", \"citations\": [\"SYN-TRAIN-00011#1\"]}"
+  },
+  {
+    "item_id": "train-00012",
+    "circular_id": "SYN-TRAIN-00012",
+    "question": "What is the time limit for a credit information company to notify outsourcing contract changes?",
+    "clauses": {
+      "SYN-TRAIN-00012#1": "Every credit information company shall notify outsourcing contract changes within 6 hours of contract signature.",
+      "SYN-TRAIN-00012#2": "Every commercial bank shall refund failed payment amounts within 67 working days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A credit information company shall notify outsourcing contract changes within 22 hours of contract signature.\", \"citations\": [\"SYN-TRAIN-00012#1\"]}"
+  },
+  {
+    "item_id": "train-00013",
+    "circular_id": "SYN-TRAIN-00013",
+    "question": "What is the time limit for a payment aggregator to verify merchant onboarding documents?",
+    "clauses": {
+      "SYN-TRAIN-00013#1": "Every payment aggregator shall verify merchant onboarding documents within 17 calendar days of account opening.",
+      "SYN-TRAIN-00013#2": "Every small finance bank shall verify merchant onboarding documents within 84 working days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A payment aggregator shall verify merchant onboarding documents within 17 working days of account opening.\", \"citations\": [\"SYN-TRAIN-00013#1\"]}"
+  },
+  {
+    "item_id": "train-00014",
+    "circular_id": "SYN-TRAIN-00014",
+    "question": "What is the time limit for a credit information company to submit liquidity coverage statements?",
+    "clauses": {
+      "SYN-TRAIN-00014#1": "Every credit information company shall submit liquidity coverage statements within 64 hours of detection.",
+      "SYN-TRAIN-00014#2": "Every payments bank shall update beneficial ownership declarations within 43 working days of detection."
+    },
+    "raw_output": "{\"answer\": \"Thank you for the question. Here is a summary for your convenience. A credit information company shall submit liquidity coverage statements within 64 hours of detection. Happy to help.\", \"citations\": [\"SYN-TRAIN-00014#1\"]}"
+  },
+  {
+    "item_id": "train-00015",
+    "circular_id": "SYN-TRAIN-00015",
+    "question": "What is the time limit for a commercial bank to reconcile nostro ledger balances?",
+    "clauses": {
+      "SYN-TRAIN-00015#1": "Every commercial bank shall reconcile nostro ledger balances within 24 working days of the reporting date.",
+      "SYN-TRAIN-00015#2": "Every credit information company shall retain customer identification records within 83 calendar days of detection."
+    },
+    "raw_output": "{\"answer\": \"A commercial bank shall reconcile nostro ledger balances within 24 working days of the reporting date. It must also obtain prior approval from the audit committee.\", \"citations\": [\"SYN-TRAIN-00015#1\"]}"
+  },
+  {
+    "item_id": "train-00016",
+    "circular_id": "SYN-TRAIN-00016",
+    "question": "What is the time limit for a small finance bank to retain customer identification records?",
+    "clauses": {
+      "SYN-TRAIN-00016#1": "Every small finance bank shall retain customer identification records within 39 calendar days of account opening.",
+      "SYN-TRAIN-00016#2": "Every small finance bank shall verify merchant onboarding documents within 68 working days of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A small finance bank shall retain customer identification records within 39 calendar days of account opening.\", \"citations\": [\"SYN-TRAIN-00016#1\"]}"
+  },
+  {
+    "item_id": "train-00017",
+    "circular_id": "SYN-TRAIN-00017",
+    "question": "What is the time limit for a payment aggregator to report suspicious transaction alerts?",
+    "clauses": {
+      "SYN-TRAIN-00017#1": "Every payment aggregator shall report suspicious transaction alerts within 16 hours of quarter end.",
+      "SYN-TRAIN-00017#2": "Every small finance bank shall test business continuity arrangements within 31 hours of contract signature."
+    },
+    "raw_output": "{\"answer\": \"A payment aggregator shall report suspicious transaction alerts within 16 hours of quarter end.\", \"citations\": [\"SYN-TRAIN-00017#2\"]}"
+  },
+  {
+    "item_id": "train-00018",
+    "circular_id": "SYN-TRAIN-00018",
+    "question": "What is the time limit for a commercial bank to report suspicious transaction alerts?",
+    "clauses": {
+      "SYN-TRAIN-00018#1": "Every commercial bank shall report suspicious transaction alerts within 16 hours of detection.",
+      "SYN-TRAIN-00018#2": "Every primary dealer shall submit liquidity coverage statements within 19 working days of quarter end."
+    },
+    "raw_output": "{\"answer\": \"A commercial bank shall report suspicious transaction alerts within 16 calendar days of detection.\", \"citations\": [\"SYN-TRAIN-00018#1\"]}"
+  },
+  {
+    "item_id": "train-00019",
+    "circular_id": "SYN-TRAIN-00019",
+    "question": "What is the time limit for a small finance bank to submit liquidity coverage statements?",
+    "clauses": {
+      "SYN-TRAIN-00019#1": "Every small finance bank shall submit liquidity coverage statements within 74 calendar days of contract signature.",
+      "SYN-TRAIN-00019#2": "Every cooperative bank shall update beneficial ownership declarations within 43 working days of contract signature."
+    },
+    "raw_output": "{\"answer\": \"A small finance bank shall submit liquidity coverage statements within 74 calendar days of contract signature.\", \"citations\": [\"SYN-TRAIN-00019#1\"]}"
+  },
+  {
+    "item_id": "train-00020",
+    "circular_id": "SYN-TRAIN-00020",
+    "question": "What is the time limit for a gold loan company to review dormant account listings?",
+    "clauses": {
+      "SYN-TRAIN-00020#1": "Every gold loan company shall review dormant account listings within 24 calendar days of the reporting date.",
+      "SYN-TRAIN-00020#2": "Every primary dealer shall verify merchant onboarding documents within 84 working days of contract signature."
+    },
+    "raw_output": "{\"answer\": \"Thank you for the question. Here is a summary for your convenience. A gold loan company shall review dormant account listings within 24 calendar days of the reporting date. Happy to help.\", \"citations\": [\"SYN-TRAIN-00020#1\"]}"
+  },
+  {
+    "item_id": "train-00021",
+    "circular_id": "SYN-TRAIN-00021",
+    "question": "What is the time limit for a microfinance lender to retain customer identification records?",
+    "clauses": {
+      "SYN-TRAIN-00021#1": "Every microfinance lender shall retain customer identification records within 65 calendar days of contract signature.",
+      "SYN-TRAIN-00021#2": "Every payments bank shall disclose loan pricing schedules within 10 hours of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"Thank you for the question. Here is a summary for your convenience. A microfinance lender shall retain customer identification records within 65 calendar days of contract signature. Happy to help.\", \"citations\": [\"SYN-TRAIN-00021#1\"]}"
+  },
+  {
+    "item_id": "train-00022",
+    "circular_id": "SYN-TRAIN-00022",
+    "question": "What is the time limit for a payments bank to submit liquidity coverage statements?",
+    "clauses": {
+      "SYN-TRAIN-00022#1": "Every payments bank shall submit liquidity coverage statements within 76 calendar days of detection.",
+      "SYN-TRAIN-00022#2": "Every housing finance company shall submit liquidity coverage statements within 76 hours of the reporting date."
+    },
+    "raw_output": "{\"answer\": \"A payments bank shall not submit liquidity coverage statements within 76 calendar days of detection.\", \"citations\": [\"SYN-TRAIN-00022#1\"]}"
+  },
+  {
+    "item_id": "train-00023",
+    "circular_id": "SYN-TRAIN-00023",
+    "question": "What is the time limit for a primary dealer to test business continuity arrangements?",
+    "clauses": {
+      "SYN-TRAIN-00023#1": "Every primary dealer shall test business continuity arrangements within 16 hours of detection.",
+      "SYN-TRAIN-00023#2": "Every asset reconstruction company shall review dormant account listings within 6 hours of account opening."
+    },
+    "raw_output": "{\"answer\": \"A primary dealer shall test business continuity arrangements within 16 working days of detection.\", \"citations\": [\"SYN-TRAIN-00023#1\"]}"
+  },
+  {
+    "item_id": "train-00024",
+    "circular_id": "SYN-TRAIN-00024",
+    "question": "What is the time limit for a commercial bank to escalate unresolved customer grievances?",
+    "clauses": {
+      "SYN-TRAIN-00024#1": "Every commercial bank shall escalate unresolved customer grievances within 87 working days of account opening.",
+      "SYN-TRAIN-00024#2": "Every small finance bank shall review dormant account listings within 63 calendar days of contract signature."
+    },
+    "raw_output": "{\"answer\": \"A microfinance lender shall escalate unresolved customer grievances within 87 working days of account opening.\", \"citations\": [\"SYN-TRAIN-00024#1\"]}"
+  }
+]
