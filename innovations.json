@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0",
+  "last_radar_utc": "2026-12-25T08:45:00Z",
+  "last_digest": "innovation_digest/2026-W52.md",
+  "items": [
+    {
+      "id": "inn-2026w52-judge-corrected-assurance-ci",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Evaluation & LLM-as-a-Judge",
+      "title": "Corrected LLM-judge rates with propagated calibration uncertainty",
+      "summary": "Rogan-Gladen correction of a judge's observed pass rate, with a delta-method interval that carries calibration-set uncertainty; a claim 'rate >= tau' is supported only when the corrected lower bound exceeds tau.",
+      "mechanism_fingerprint": "rogan-gladen+delta-method-ci+lower-bound-gate",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.25066",
+      "source_date": "2026-12-15",
+      "supersedes": null,
+      "score": 10,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R5",
+        "R6",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "Calibration & Reliability",
+        "Eval & Test Harness",
+        "Structured Output & Citation Grounding"
+      ],
+      "baseline_definition": "Release gate on the raw judge pass rate with a sampling-only interval",
+      "treatment_definition": "Release gate on the corrected rate with calibration uncertainty in the interval",
+      "expected_tradeoff": "Fewer unsafe releases; wider intervals mean more inconclusive results and more human labels.",
+      "suggested_mutation_canary": "Drop the calibration variance terms, or gate on the point estimate -> false-release test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-execution-bound-permits",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "Execution-Bound Delegation: single-use permits tied to one canonical tool call",
+      "summary": "A permit commits to the SHA-256 digest of one canonical tool call plus the delegation chain, holder, policy version, revocation epoch, nonce and expiry; the gateway recomputes the digest and consumes the nonce atomically before running the tool.",
+      "mechanism_fingerprint": "call-digest-permit+nonce+delegation-chain",
+      "source_type": "peer_reviewed_paper",
+      "source_url": "https://arxiv.org/abs/2612.00103",
+      "source_date": "2026-11",
+      "supersedes": null,
+      "score": 9,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "compatible_concepts": [
+        "RBAC & Access Isolation",
+        "Prompt-Injection Defense & Privilege Separation",
+        "Circuit Breaker/Idempotency/DLQ"
+      ],
+      "baseline_definition": "Bearer credential with an in-policy scope check",
+      "treatment_definition": "Scope check plus a one-call digest-bound permit",
+      "expected_tradeoff": "Blocks parameter substitution and replay; adds per-call latency and does not fix a wrong approval.",
+      "suggested_mutation_canary": "Leave one argument out of the call digest -> substitution test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-semantic-cache-error-budget",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Inference Efficiency",
+      "title": "Surplus: semantic-cache threshold driven by an error-budget ledger",
+      "summary": "Groups cache candidates into risk bins, estimates each bin's wrong-answer rate from audited hits, and opens only as many bins as keep the upper bound on served error inside the budget.",
+      "mechanism_fingerprint": "risk-bins+audit-ledger+budgeted-threshold",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2611.02498",
+      "source_date": "2026-11",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R2",
+        "R5",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "Caching",
+        "Economic Switching & Model Routing"
+      ],
+      "baseline_definition": "Fixed cosine-similarity threshold",
+      "treatment_definition": "Risk-binned threshold set from an audited error ledger",
+      "expected_tradeoff": "More hits at the same error budget; audits spend some of the savings.",
+      "suggested_mutation_canary": "Skip the audit ledger update -> served-error bound test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-quantized-draft-kv",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Inference Efficiency",
+      "title": "Quantized draft KV cache with an unquantized target verifier",
+      "summary": "Quantizes only the draft model's KV cache in speculative decoding (4-bit keys and values with a BF16 residual window) and leaves the target cache and verifier alone, so the acceptance rule is unchanged.",
+      "mechanism_fingerprint": "draft-only-kv-quant+exact-verifier",
+      "source_type": "peer_reviewed_paper",
+      "source_url": "https://arxiv.org/abs/2611.20565",
+      "source_date": "2026-11",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "cpu_micro_surrogate",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R2",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "Quantization",
+        "KV-Cache Sizing & Speculative Decode Sim"
+      ],
+      "baseline_definition": "Full-precision draft and target KV caches",
+      "treatment_definition": "Quantized draft KV cache with a full-precision target verifier",
+      "expected_tradeoff": "Smaller KV footprint for a small acceptance drop; the paper's packed prototype is 18-33% slower, so this is a memory result only.",
+      "suggested_mutation_canary": "Quantize the target cache or skip the correction step -> distribution-preservation test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-verifier-truth-gap-screen",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Post-Training & Alignment",
+      "title": "Verifier-truth gap screen for RLVR reward hacking",
+      "summary": "Before training, compares how often a verifier accepts wrong answers with how often the policy is right; a margin above a calibrated threshold predicts that RL will learn the hack.",
+      "mechanism_fingerprint": "fp-reachability-minus-competence-margin",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.20932",
+      "source_date": "2026-12-13",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "cpu_micro_surrogate",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R6",
+        "R7"
+      ],
+      "compatible_concepts": [
+        "Reward Hacking & KL/Goodhart Guard",
+        "DPO / GRPO / SimPO / KTO / ORPO"
+      ],
+      "baseline_definition": "Train on the verifier reward with no screen",
+      "treatment_definition": "Screen verifier and policy first; block or harden when the margin is above threshold",
+      "expected_tradeoff": "Catches exploitable verifiers early; needs truth labels, and the published screen missed on MATH.",
+      "suggested_mutation_canary": "Use the conditional rate Pr(wrong|accepted) instead of the margin -> screen ranking test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-betting-drift-monitor",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Observability, Drift & Auto-Optimization",
+      "title": "Monitoring-by-betting: e-detector for shifts in unstructured streams",
+      "summary": "A Shiryaev-Roberts e-detector multiplies bounded bets on a learned witness of shift and alarms at 1/alpha, giving average-run-length control under continuous monitoring as the calibration set grows.",
+      "mechanism_fingerprint": "sr-e-detector+learned-witness",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2610.17399",
+      "source_date": "2026-10",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R2",
+        "R5"
+      ],
+      "compatible_concepts": [
+        "Drift Detection",
+        "Telemetry Tracking"
+      ],
+      "baseline_definition": "Repeated fixed-window PSI/KS tests",
+      "treatment_definition": "SR e-detector with a predictable bounded bet",
+      "expected_tradeoff": "Fewer false alarms when checked continuously; slower than a tuned test at one known change time.",
+      "suggested_mutation_canary": "Let the bet see the current sample before wagering -> false-alarm test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-otel-genai-v0-1",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Observability, Drift & Auto-Optimization",
+      "title": "OpenTelemetry GenAI semantic conventions v0.1.0 (dedicated repository)",
+      "summary": "First tagged release from the separate GenAI conventions repository. It carries breaking changes, so instruments pinned to the older gen_ai.* names need a mapping layer.",
+      "mechanism_fingerprint": "gen-ai-semconv-repo-split-migration",
+      "source_type": "official_release",
+      "source_url": "https://github.com/open-telemetry/semantic-conventions-genai/pull/740",
+      "source_date": "2026-11-21",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "compatible_concepts": [
+        "Telemetry Tracking"
+      ],
+      "baseline_definition": "Spans that use the pre-split gen_ai.* names",
+      "treatment_definition": "Spans emitted on v0.1.0 names with a tested compatibility map",
+      "expected_tradeoff": "Portable telemetry; the conventions are not stable, so more renames are likely.",
+      "suggested_mutation_canary": "Emit an old attribute name -> schema conformance test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-rbi-raai-policy-as-code",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "BFSI & HealthTech Regulation & Safety",
+      "title": "RBI RAAI Guidance 2026 as checkable controls",
+      "summary": "Voluntary, principle-based RBI guidance for AI in Indian financial services. Paras 84-89 (pre-deployment testing), 94-97 (monitoring) and 106-109 (inventory, documentation) can be written as machine-checkable release controls.",
+      "mechanism_fingerprint": "rbi-raai-inventory+testing-gate+documentation",
+      "source_type": "regulator_notification",
+      "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
+      "source_date": "2026-12-10",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R1",
+        "R2",
+        "R6"
+      ],
+      "compatible_concepts": [
+        "Policy-as-Code",
+        "Eval & Test Harness"
+      ],
+      "baseline_definition": "Release with free-text sign-off",
+      "treatment_definition": "Release blocked until inventory, testing and documentation fields validate",
+      "expected_tradeoff": "Auditable releases at the cost of more paperwork; meeting the checks is not a compliance finding.",
+      "suggested_mutation_canary": "Make a required inventory field optional -> release-block test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w52-downshift-kv",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Inference Efficiency",
+      "title": "Downshift: runtime KV-cache precision demotion",
+      "summary": "Demotes nested INT8 KV pages in place under memory pressure in vLLM.",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.18060",
+      "source_date": "2026-12-11",
+      "supersedes": null,
+      "score": 5,
+      "status": "REJECTED",
+      "reject_reason": "GPU-only (needs a mixed-precision CUDA kernel), and the inference pillar already holds two stronger CPU-feasible items."
+    },
+    {
+      "id": "inn-2026w52-mcp-2026-07-28",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "MCP specification 2026-07-28 (stateless core, issuer validation)",
+      "summary": "Removes sessions, requires RFC 9207 issuer validation when present, binds client credentials to their issuer.",
+      "source_type": "official_spec",
+      "source_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "source_date": "2026-07-28",
+      "supersedes": null,
+      "score": 8,
+      "status": "REJECTED",
+      "reject_reason": "Sound and useful, but older than the radar's 90-day limit. Use it as reference material in access-control builds."
+    },
+    {
+      "id": "inn-2026w52-clonact-context-mmu",
+      "discovered_week": "2026-W52",
+      "discovered_at_utc": "2026-12-25T08:45:00Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "CLONACT: context scheduling for parallel coding agents",
+      "summary": "Non-generative context router with worktree cells and a trial-merge gate.",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2611.26346",
+      "source_date": "2026-11-20",
+      "supersedes": null,
+      "score": 4,
+      "status": "REJECTED",
+      "reject_reason": "Built around code merges; no clear BFSI or HealthTech use."
+    }
+  ]
+}
