@@ -1,0 +1,45 @@
+name: project-sandbox-proof
+on:
+  push:
+    branches: [main]
+    paths: ["projects/**", ".github/workflows/project-sandbox-proof.yml"]
+  pull_request:
+    paths: ["projects/**", ".github/workflows/project-sandbox-proof.yml"]
+permissions:
+  contents: read
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.find.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: find
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Changed projects only; every project if the base commit is unknown or a workflow changed.
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null && ! git diff --name-only "$BASE" HEAD | grep -q '^\.github/'; then
+            names=$(git diff --name-only "$BASE" HEAD -- projects | cut -d/ -f2 | sort -u)
+          else
+            names=$(ls projects)
+          fi
+          list=$(for n in $names; do [ -f "projects/$n/pyproject.toml" ] && echo "$n"; done | jq -Rnc '[inputs]')
+          echo "projects=$list" >> "$GITHUB_OUTPUT"
+  proof:
+    needs: detect
+    if: needs.detect.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.detect.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Rebuild in a no-network container and compare with the committed receipt
+        working-directory: projects/${{ matrix.project }}
+        run: python scripts/sandbox_verify.py --check
