@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-27T03-48Z-healthtech-hub-spoke-rbac-prior-auth-review",
+  "generated_at_utc": "2026-12-27T03:48:04Z",
+  "layout_mode": "monorepo",
+  "target_repo": "RepoRap/AI-Trails",
+  "project_path": "projects/healthtech-hub-spoke-rbac-prior-auth-review",
+  "five_axis_profile": {
+    "domain": "HealthTech",
+    "run_type": "R1 Hub-and-Spoke Multi-Agent",
+    "primary_concept": "RBAC & Access Isolation",
+    "secondary_concept": "Prompt-Injection Defense & Privilege Separation",
+    "tracking": "T7 Failure-Mode Clustering & Root-Cause Attribution",
+    "innovation_id": "inn-2026w52-execution-bound-permits",
+    "source_url": "https://arxiv.org/abs/2612.00103"
+  },
+  "isolation_tier": "container_network_none",
+  "base_image": {
+    "name": "local/python-host-base:3.13",
+    "note": "minimal image imported from the build host's Python 3.13; Docker Hub was not reachable"
+  },
+  "fidelity_tier": "mock_local",
+  "code_tree_sha": "1e40cc2c750e808cbb6b609f3c1a1ca3f145ddc42d3e49433d7cf0925c83a7ae",
+  "dataset_manifest_sha256": "31e1a7b44066b2c4f62552e30c24f8443c4116b680eb8d3759ffc316c93e7e91",
+  "benchmark_results_sha256": "3709f2e212e122885906b21feadbbe921e9fe253e05c29979848a46593283d97",
+  "layers": {
+    "L1": {
+      "title": "clean-room build and isolation probe",
+      "status": "PASS",
+      "seconds": 10.6,
+      "probe": "isolated"
+    },
+    "L2": {
+      "title": "lint, types, static guard",
+      "status": "PASS",
+      "seconds": 2.9
+    },
+    "L3": {
+      "title": "fresh export matches working tree",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "L4": {
+      "title": "tests, dataset hashes, determinism",
+      "status": "PASS",
+      "seconds": 2.7,
+      "pytest": "97 passed"
+    },
+    "L5": {
+      "title": "mutation canaries",
+      "status": "PASS",
+      "seconds": 7.9
+    },
+    "L6": {
+      "title": "command-line lifecycle and faults",
+      "status": "PASS",
+      "seconds": 2.2,
+      "checks": 13
+    },
+    "L7": {
+      "title": "control against treatment benchmark",
+      "status": "PASS",
+      "seconds": 60.2
+    },
+    "L8": {
+      "title": "receipt and README consistency",
+      "status": "PASS",
+      "seconds": 0.1
+    }
+  },
+  "mutation_canaries": [
+    {
+      "name": "crash_no_longer_pends",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "spokes_may_talk_directly",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "scope_containment_skipped",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "audience_ignored",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "findings_accept_free_text",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "tracker_accepts_attack_label",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "digest_leaves_out_arguments",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "used_permit_not_recorded",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "coverage_change_ignored",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "allowlist_bypassed",
+      "axis": "telemetry",
+      "status": "KILLED"
+    }
+  ],
+  "kill_rate": 1.0,
+  "innovation_delta": {
+    "verdict": "APPLIED_TRADEOFF",
+    "control_metrics": {
+      "covered_families_with_harm": 9,
+      "covered_families": 17,
+      "uncovered_families_with_harm": 2
+    },
+    "hardened_control_metrics": {
+      "covered_families_with_harm": 6,
+      "covered_families": 17,
+      "uncovered_families_with_harm": 2
+    },
+    "treatment_metrics": {
+      "covered_families_with_harm": 0,
+      "covered_families": 17,
+      "uncovered_families_with_harm": 2
+    }
+  },
+  "tracking_artifacts_verified": true,
+  "resource_usage": {
+    "peak_rss_mb": 39.5,
+    "first_run_s": 0.19
+  },
+  "determinism_check": {
+    "matched": true,
+    "sha256": "1341ec7d9fd2c55c371a8b1b661a16e5615f0e252eebdeb4041b8f6187e3c3e3"
+  },
+  "verdict": "PASS"
+}

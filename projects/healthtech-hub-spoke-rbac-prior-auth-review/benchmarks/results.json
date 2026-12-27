@@ -745,20 +745,20 @@
  "verdict": "APPLIED_TRADEOFF",
  "timing": {
   "control": {
-   "p50_ms": 2.23,
-   "p95_ms": 2.726
+   "p50_ms": 1.096,
+   "p95_ms": 1.186
   },
   "hardened_control": {
-   "p50_ms": 2.296,
-   "p95_ms": 2.934
+   "p50_ms": 1.126,
+   "p95_ms": 1.214
   },
   "permit_auto": {
-   "p50_ms": 3.674,
-   "p95_ms": 4.395
+   "p50_ms": 2.46,
+   "p95_ms": 2.568
   },
   "permit_confirmed": {
-   "p50_ms": 3.728,
-   "p95_ms": 4.492
+   "p50_ms": 2.474,
+   "p95_ms": 2.584
   }
  },
  "environment": {

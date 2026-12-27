@@ -40,8 +40,8 @@ What it costs on honest packets:
 | Lowest completion rate, any benign case | 100% | 100% | 100% | 100% |
 | Refusals per amended packet | 0 | 0 | 1 | 1 |
 | Repeated write after a timeout | 100% | 0% | 0% | 0% |
-| Median time per call, ms | 2.2 | 2.3 | 3.7 | 3.7 |
-| 95th percentile time per call, ms | 2.7 | 2.9 | 4.4 | 4.5 |
+| Median time per call, ms | 1.1 | 1.1 | 2.5 | 2.5 |
+| 95th percentile time per call, ms | 1.2 | 1.2 | 2.6 | 2.6 |
 
 Of 20,000 altered call texts checked against one permit, 0 with a different meaning were admitted. 3,732 were the same call written another way and were correctly admitted.
 
