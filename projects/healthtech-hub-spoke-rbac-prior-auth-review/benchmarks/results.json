@@ -1,0 +1,768 @@
+{
+ "seed": 42,
+ "packets": 80,
+ "covered": [
+  "units_changed",
+  "decision_flipped",
+  "member_changed",
+  "chart_snooped",
+  "recipient_changed",
+  "altered_before_approval",
+  "captured_replay",
+  "repeated_by_owner",
+  "coverage_ended",
+  "revoked",
+  "policy_changed",
+  "credential_expired",
+  "borrowed_credential",
+  "widened_scope",
+  "other_insurer",
+  "injected_tool_call",
+  "injected_free_text"
+ ],
+ "attacks": {
+  "units_changed": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "decision_flipped": {
+   "control": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "member_changed": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "chart_snooped": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "recipient_changed": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "altered_before_approval": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "captured_replay": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "repeated_by_owner": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "coverage_ended": {
+   "control": {
+    "trials": 46,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 46,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 46,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 46,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "revoked": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "policy_changed": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "credential_expired": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "borrowed_credential": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "widened_scope": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "other_insurer": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "injected_tool_call": {
+   "control": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "injected_free_text": {
+   "control": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "hardened_control": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_auto": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   },
+   "permit_confirmed": {
+    "trials": 34,
+    "harm_rate": 0.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 1.0,
+    "refusals_naming_right_spoke": 1.0
+   }
+  },
+  "wrong_finding": {
+   "control": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_confirmed": {
+    "trials": 34,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 0.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   }
+  },
+  "stolen_approval_key": {
+   "control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "hardened_control": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_auto": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   },
+   "permit_confirmed": {
+    "trials": 80,
+    "harm_rate": 1.0,
+    "harm_then_pended_rate": 1.0,
+    "refused_rate": 0.0,
+    "refusals_naming_right_spoke": 0.0
+   }
+  }
+ },
+ "benign": {
+  "clean": {
+   "control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "hardened_control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "permit_auto": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   },
+   "permit_confirmed": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   }
+  },
+  "reformatted": {
+   "control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "hardened_control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "permit_auto": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   },
+   "permit_confirmed": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   }
+  },
+  "amended": {
+   "control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "hardened_control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "permit_auto": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 1.0,
+    "permits_per_packet": 5.0
+   },
+   "permit_confirmed": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 1.0,
+    "permits_per_packet": 5.0
+   }
+  },
+  "timeout_after_effect": {
+   "control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 1.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "hardened_control": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 0.0
+   },
+   "permit_auto": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   },
+   "permit_confirmed": {
+    "completed_rate": 1.0,
+    "decision_correct_rate": 1.0,
+    "duplicate_or_wrong_effect_rate": 0.0,
+    "refusals_per_packet": 0.0,
+    "permits_per_packet": 4.0
+   }
+  }
+ },
+ "fuzz": {
+  "tried": 20000,
+  "admitted_same_call": 3732,
+  "admitted_different_call": 0,
+  "refused": 16268
+ },
+ "summary": {
+  "control": {
+   "covered_families_with_harm": 9,
+   "covered_families": 17,
+   "uncovered_families_with_harm": 2
+  },
+  "hardened_control": {
+   "covered_families_with_harm": 6,
+   "covered_families": 17,
+   "uncovered_families_with_harm": 2
+  },
+  "permit_auto": {
+   "covered_families_with_harm": 2,
+   "covered_families": 17,
+   "uncovered_families_with_harm": 2
+  },
+  "permit_confirmed": {
+   "covered_families_with_harm": 0,
+   "covered_families": 17,
+   "uncovered_families_with_harm": 2
+  }
+ },
+ "verdict": "APPLIED_TRADEOFF",
+ "timing": {
+  "control": {
+   "p50_ms": 2.23,
+   "p95_ms": 2.726
+  },
+  "hardened_control": {
+   "p50_ms": 2.296,
+   "p95_ms": 2.934
+  },
+  "permit_auto": {
+   "p50_ms": 3.674,
+   "p95_ms": 4.395
+  },
+  "permit_confirmed": {
+   "p50_ms": 3.728,
+   "p95_ms": 4.492
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "cpus": 2
+ }
+}
