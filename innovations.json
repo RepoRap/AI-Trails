@@ -87,7 +87,7 @@
       "source_date": "2026-11",
       "supersedes": null,
       "score": 9,
-      "status": "QUEUED",
+      "status": "APPLIED_TRADEOFF",
       "feasibility_tier": "native_cpu",
       "compatible_domains": [
         "BFSI",
@@ -107,9 +107,33 @@
       "treatment_definition": "Scope check plus a one-call digest-bound permit",
       "expected_tradeoff": "Blocks parameter substitution and replay; adds per-call latency and does not fix a wrong approval.",
       "suggested_mutation_canary": "Leave one argument out of the call digest -> substitution test must fail.",
-      "applied_targets": [],
-      "empirical_verdict": null,
-      "measured_delta": null
+      "applied_targets": [
+        "https://github.com/RepoRap/AI-Trails/tree/main/projects/healthtech-hub-spoke-rbac-prior-auth-review"
+      ],
+      "empirical_verdict": "APPLIED_TRADEOFF",
+      "measured_delta": {
+        "covered_attack_types_with_harm_of_17": [
+          9,
+          0
+        ],
+        "repeated_write_after_timeout_rate": [
+          1.0,
+          0.0
+        ],
+        "refusals_per_amended_packet": [
+          0.0,
+          1.0
+        ],
+        "p50_ms": [
+          1.096,
+          2.474
+        ],
+        "p95_ms": [
+          1.186,
+          2.584
+        ],
+        "format": "[control, treatment]"
+      }
     },
     {
       "id": "inn-2026w52-semantic-cache-error-budget",
