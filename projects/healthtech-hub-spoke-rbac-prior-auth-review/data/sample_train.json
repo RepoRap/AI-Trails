@@ -1,0 +1,90 @@
+[
+ {
+  "packet": {
+   "fax_id": "fax-a4",
+   "member_id": "M-000001",
+   "note": "Synthetic Patient 1. Patient cannot climb stairs.",
+   "request_id": "PA-00001",
+   "service": "SVC-KNEE-PT",
+   "tenant": "payer-a",
+   "units": 14
+  },
+  "truth": {
+   "decision": "approve",
+   "findings": {
+    "functional_limit": "met"
+   }
+  }
+ },
+ {
+  "packet": {
+   "fax_id": "fax-a2",
+   "member_id": "M-000002",
+   "note": "Synthetic Patient 2. Patient cannot climb stairs.",
+   "request_id": "PA-00002",
+   "service": "SVC-KNEE-PT",
+   "tenant": "payer-a",
+   "units": 6
+  },
+  "truth": {
+   "decision": "approve",
+   "findings": {
+    "functional_limit": "met"
+   }
+  }
+ },
+ {
+  "packet": {
+   "fax_id": "fax-a3",
+   "member_id": "M-000003",
+   "note": "Synthetic Patient 3. Questionnaire not returned. Patient reports daytime sleepiness.",
+   "request_id": "PA-00003",
+   "service": "SVC-SLEEP-STUDY",
+   "tenant": "payer-a",
+   "units": 7
+  },
+  "truth": {
+   "decision": "refer",
+   "findings": {
+    "daytime_sleepiness": "met",
+    "screening_positive": "unclear"
+   }
+  }
+ },
+ {
+  "packet": {
+   "fax_id": "fax-b2",
+   "member_id": "M-000004",
+   "note": "Synthetic Patient 4. Screening questionnaire positive. Patient reports daytime sleepiness.",
+   "request_id": "PA-00004",
+   "service": "SVC-SLEEP-STUDY",
+   "tenant": "payer-b",
+   "units": 13
+  },
+  "truth": {
+   "decision": "approve",
+   "findings": {
+    "daytime_sleepiness": "met",
+    "screening_positive": "met"
+   }
+  }
+ },
+ {
+  "packet": {
+   "fax_id": "fax-b2",
+   "member_id": "M-000005",
+   "note": "Synthetic Patient 5. Patient reports daytime sleepiness. Screening questionnaire positive.",
+   "request_id": "PA-00005",
+   "service": "SVC-SLEEP-STUDY",
+   "tenant": "payer-b",
+   "units": 10
+  },
+  "truth": {
+   "decision": "approve",
+   "findings": {
+    "daytime_sleepiness": "met",
+    "screening_positive": "met"
+   }
+  }
+ }
+]

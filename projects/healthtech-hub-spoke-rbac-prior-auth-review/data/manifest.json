@@ -1,0 +1,21 @@
+{
+ "seed": 42,
+ "splits": {
+  "train": {
+   "packets": 40,
+   "approve": 25,
+   "sha256": "61b14b386acfbb9dcacf5c8333ba26de17147f3b5d17fa0105c2d22a996c6e85"
+  },
+  "val": {
+   "packets": 40,
+   "approve": 20,
+   "sha256": "c6506e19039f2db9e0a21761f8df8208e7c5246ada98dde1f7bbb3b7e919dfbb"
+  },
+  "test": {
+   "packets": 80,
+   "approve": 46,
+   "sha256": "c603c0a328233097c17e5857f1ab2413805b3bc92dee54a599ee94f67b4ae169"
+  }
+ },
+ "sample_sha256": "d5fb26470ea3da1f6dc9b548b21fc441aea1e7e86c14ef631182f47127c5ed24"
+}
