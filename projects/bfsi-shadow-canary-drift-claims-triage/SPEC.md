@@ -127,3 +127,4 @@ Made after trial runs on the validation split and before the test split was run 
 - **INV-03.** The first version asked for a lower 95% bound of at least 2,000 with runs cut at 6,000 claims. That cannot be met even by a correct detector: this kind of detector has a run length close to its nominal value, and cutting runs short lowers the average further. With 50,000 calibration claims the validation estimate was 2,058, plus or minus 188. The new rule allows 10% below nominal and does not penalise cut runs.
 - **History** went from 400 to 800 claims, because silent candidate updates were found in only 70% of validation streams.
 - No shift size was changed.
+- The first trial runs measured the effect of each shift on the two models on one stream labelled `test`. No monitor run uses that stream and nothing was changed because of it. That table now uses the validation split.
