@@ -1,0 +1,87 @@
+[
+ {
+  "claim_number": "CLM-train-0-0",
+  "claimant": "Synthetic Claimant train-0-0",
+  "features": [
+   0.4209,
+   3.3827,
+   2.7296,
+   1.0,
+   13.4814,
+   3.0,
+   79.9722,
+   0.0595,
+   0.0,
+   1.0
+  ],
+  "policy_number": "POL-train-0-0"
+ },
+ {
+  "claim_number": "CLM-train-0-1",
+  "claimant": "Synthetic Claimant train-0-1",
+  "features": [
+   0.3223,
+   6.4164,
+   3.0085,
+   0.0,
+   7.8343,
+   4.0,
+   57.138,
+   0.268,
+   0.0,
+   0.0
+  ],
+  "policy_number": "POL-train-0-1"
+ },
+ {
+  "claim_number": "CLM-train-0-2",
+  "claimant": "Synthetic Claimant train-0-2",
+  "features": [
+   0.4188,
+   1.0029,
+   2.6493,
+   0.0,
+   2.9513,
+   3.0,
+   59.4044,
+   0.1502,
+   0.0,
+   0.0
+  ],
+  "policy_number": "POL-train-0-2"
+ },
+ {
+  "claim_number": "CLM-train-0-3",
+  "claimant": "Synthetic Claimant train-0-3",
+  "features": [
+   0.163,
+   1.3179,
+   1.7274,
+   0.0,
+   29.3751,
+   8.0,
+   60.4998,
+   0.1863,
+   0.0,
+   0.0
+  ],
+  "policy_number": "POL-train-0-3"
+ },
+ {
+  "claim_number": "CLM-train-0-4",
+  "claimant": "Synthetic Claimant train-0-4",
+  "features": [
+   0.1634,
+   6.4966,
+   8.3488,
+   0.0,
+   16.7162,
+   7.0,
+   80.8652,
+   0.0583,
+   0.0,
+   0.0
+  ],
+  "policy_number": "POL-train-0-4"
+ }
+]

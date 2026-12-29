@@ -1,0 +1,59 @@
+{
+ "seed": 42,
+ "note": "stream 0 of each split; other streams differ only in the stream number",
+ "splits": {
+  "train": {
+   "claims": 6000,
+   "fraud": 714,
+   "sha256": "6976fa27b7482aec9f8f7f64134e4e5e7fba0bbee895308b3cf35031750158d8"
+  },
+  "calibration": {
+   "claims": 1000,
+   "fraud": 124,
+   "sha256": "2c6ec2b1f20bd14c034469932b02b399e72ebf724c11b947c932c7d6f3a7ecc5"
+  },
+  "validation": {
+   "claims": 2000,
+   "fraud": 221,
+   "sha256": "8ee59c68d5d4784647ebc0f4b6fd6dde92114cd5aa66e6a8d351e22369a05d85"
+  },
+  "test": {
+   "claims": 2000,
+   "fraud": 248,
+   "sha256": "c73c009614adcc37ed2746130b0fc2c1f8a61ec21849901cdde666db96447df2"
+  }
+ },
+ "shifted_test_stream_0": {
+  "ring": {
+   "claims": 2000,
+   "fraud": 416,
+   "sha256": "9b45dfd0bd762f512a42174e64fcafcb381c050537d4fe2dfb238e967a5fcc55"
+  },
+  "template": {
+   "claims": 2000,
+   "fraud": 248,
+   "sha256": "063e4e4db4b953f1a144644ea056846ff9a6e0cb681f3164a2a49533c7c99cad"
+  },
+  "silent_update": {
+   "claims": 2000,
+   "fraud": 248,
+   "sha256": "c73c009614adcc37ed2746130b0fc2c1f8a61ec21849901cdde666db96447df2"
+  },
+  "ramp": {
+   "claims": 2000,
+   "fraud": 511,
+   "sha256": "2444186ba7a9dd7ecfdbfdf243b8d2433f490b447e26264f269e916259bc0d8f"
+  },
+  "spread": {
+   "claims": 2000,
+   "fraud": 248,
+   "sha256": "b21369ba06e7a555772b5905dcc56b2e08af1846b4da1b745bd6ec25a511043d"
+  },
+  "seasonal": {
+   "claims": 2000,
+   "fraud": 248,
+   "sha256": "d756a9b4bc87faba9a937923c6f5e57ae9f76b7295c7a885575eecebf4ea86cf"
+  }
+ },
+ "sample_sha256": "b0aeb11e6d2bfa9bc1b93acf5a91004f4e8270b93be32f67069308cbf630b348"
+}
