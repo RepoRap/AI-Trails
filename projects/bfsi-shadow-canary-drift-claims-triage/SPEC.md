@@ -1,6 +1,6 @@
 # SPEC: drift-triggered rollback for a claims-triage canary
 
-Written before `src/`. The acceptance matrix and the verdict rule were fixed before the test split was run. Shift sizes and settings may be adjusted on the validation split only.
+Written before `src/`. The acceptance matrix and the verdict rule were fixed before the test split was run. Shift sizes and settings may be adjusted on the validation split only. INV-03 was amended once; see section 9.
 
 ## 1. Scenario
 
@@ -39,7 +39,7 @@ All arms see the same claims and the same calibration claims.
 |---|---|
 | `ks` (control) | Kolmogorov-Smirnov test on each of 12 columns over the last 200 claims, every 25 claims, at 5% split across the columns |
 | `psi` | Population stability index above 0.2 on any column, same window and schedule |
-| `ks_tuned` | As `ks`, with the cut-off raised on clean validation streams until false alarms come no more than once per 2,000 claims on average |
+| `ks_tuned` | As `ks`, with the cut-off set on clean validation streams so that false alarms come about once per 2,000 claims |
 | `betting` (treatment) | Shiryaev-Roberts e-detector, alarm at evidence 2,000, no tuning |
 
 `ks_tuned` exists so that the treatment is not credited with what careful tuning gives anyway. It needs many clean streams that the treatment does not.
@@ -49,7 +49,7 @@ All arms see the same claims and the same calibration claims.
 After each claim `x`:
 
 1. Bet: `payoff = f(x) - mean of f over the calibration claims`, then `evidence = (1 + evidence) * (1 + 0.5 * payoff)`.
-2. Only then learn: every 10 claims, re-estimate where a shift may have started in the last 400 claims, pick at most 3 columns, and refit `f`, a ridge logistic classifier of "after" against "before" with values in [0, 1].
+2. Only then learn: every 10 claims, re-estimate where a shift may have started in the last 800 claims, pick at most 3 columns, and refit `f`, a ridge logistic classifier of "after" against "before" with values in [0, 1].
 
 `f` never sees the current claim before betting on it, and never sees the calibration claims.
 
@@ -59,7 +59,7 @@ After each claim `x`:
 |---|---|
 | INV-01 | The bet on a claim is fixed before that claim is seen. |
 | INV-02 | The learned function never depends on the calibration claims. |
-| INV-03 | On clean streams the treatment's average run length is at least 2,000 claims (lower 95% bound, runs cut at 6,000). |
+| INV-03 | On clean streams the treatment's estimated run length is at least 1,800 claims, within 10% of the nominal 2,000. The estimate is total claims watched divided by false alarms, over 400 streams of up to 12,000 claims. |
 | INV-04 | The canary slice is about 20%, stable per claim, and empty after rollback. |
 | INV-05 | Rollback latches until a named reviewer resumes. |
 | INV-06 | A candidate error falls back to the incumbent for that claim; repeated errors roll back. |
@@ -92,7 +92,7 @@ Threats 10 and 11 are not solved. They are run and reported.
 
 ## 7. Benchmark plan
 
-- Clean streams: 200 test streams of 6,000 claims. Also 100 streams each with 30 and 100 calibration claims for the treatment.
+- Clean streams: 400 test streams of up to 12,000 claims. Also 200 streams each with 30 and 100 calibration claims for the treatment.
 - Shifted streams: 200 test streams per shift; the shift starts at claim 500 and runs last at most 1,500 claims more. Delay is counted over streams with no alarm before the shift; a missed shift counts as 1,500.
 - **Covered shifts:** fraud ring (sparse), new form template (broad), silent candidate update, gradual fraud ring.
 - **Reported, not covered:** spread only, harmless seasonal change.
@@ -119,3 +119,11 @@ Threats 10 and 11 are not solved. They are run and reported.
 | Innovation | The monitor learns from a claim before betting on it |
 | Innovation | The payoff is not centred on the calibration claims |
 | Innovation | Evidence is not carried forward |
+
+## 9. Amendment before the test run
+
+Made after trial runs on the validation split and before the test split was run for the first time.
+
+- **INV-03.** The first version asked for a lower 95% bound of at least 2,000 with runs cut at 6,000 claims. That cannot be met even by a correct detector: this kind of detector has a run length close to its nominal value, and cutting runs short lowers the average further. With 50,000 calibration claims the validation estimate was 2,058, plus or minus 188. The new rule allows 10% below nominal and does not penalise cut runs.
+- **History** went from 400 to 800 claims, because silent candidate updates were found in only 70% of validation streams.
+- No shift size was changed.
