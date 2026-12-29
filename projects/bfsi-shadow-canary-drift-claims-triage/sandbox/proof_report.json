@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-29T03-56Z-bfsi-shadow-canary-drift-claims-triage",
+  "generated_at_utc": "2026-12-29T03:56:58Z",
+  "layout_mode": "monorepo",
+  "target_repo": "RepoRap/AI-Trails",
+  "project_path": "projects/bfsi-shadow-canary-drift-claims-triage",
+  "five_axis_profile": {
+    "domain": "BFSI",
+    "run_type": "R5 Shadow / Canary & Replay",
+    "primary_concept": "Drift Detection",
+    "secondary_concept": "Telemetry Tracking",
+    "tracking": "T9 Data/Embedding Lineage & Freshness Tracker",
+    "innovation_id": "inn-2026w52-betting-drift-monitor",
+    "source_url": "https://arxiv.org/abs/2610.17399"
+  },
+  "isolation_tier": "container_network_none",
+  "base_image": {
+    "name": "local/python-host-base:3.13",
+    "note": "minimal image imported from the build host's Python 3.13; Docker Hub was not reachable"
+  },
+  "fidelity_tier": "mock_local",
+  "code_tree_sha": "7ae9c4e8f7b7db4526d614a689be1f94740a47be52438bf654b4bb07fdfe3cbe",
+  "dataset_manifest_sha256": "630891af2a088a900c9204f8ebd49fd49c7a57125f5c98b0b7a8920aca5a8b00",
+  "benchmark_results_sha256": "5b31cd9451e72bae79c5f8b5b0f42d9ee98ccc85636b493f1abd3e4478861086",
+  "layers": {
+    "L1": {
+      "title": "clean-room build and isolation probe",
+      "status": "PASS",
+      "seconds": 2.4,
+      "probe": "isolated"
+    },
+    "L2": {
+      "title": "lint, types, static guard",
+      "status": "PASS",
+      "seconds": 17.1
+    },
+    "L3": {
+      "title": "fresh export matches working tree",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "L4": {
+      "title": "tests, dataset hashes, determinism",
+      "status": "PASS",
+      "seconds": 8.3,
+      "pytest": "75 passed"
+    },
+    "L5": {
+      "title": "mutation canaries",
+      "status": "PASS",
+      "seconds": 19.2
+    },
+    "L6": {
+      "title": "command-line lifecycle and faults",
+      "status": "PASS",
+      "seconds": 6.7,
+      "checks": 16
+    },
+    "L7": {
+      "title": "control against treatment benchmark",
+      "status": "PASS",
+      "seconds": 160.4
+    },
+    "L8": {
+      "title": "receipt and README consistency",
+      "status": "PASS",
+      "seconds": 0.1
+    }
+  },
+  "mutation_canaries": [
+    {
+      "name": "rollback_does_not_latch",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "canary_share_ignored",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "column_correction_dropped",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "trace_chain_not_checked",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "telemetry_allowlist_bypassed",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "training_overlap_accepted",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "stale_calibration_accepted",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "learns_before_betting",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "payoff_not_centred",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "evidence_not_carried",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    }
+  ],
+  "kill_rate": 1.0,
+  "innovation_delta": {
+    "verdict": "APPLIED_REGRESSED",
+    "control_metrics": {
+      "clean": {
+        "streams": 400,
+        "false_alarms": 399,
+        "claims_per_false_alarm": 2120.4,
+        "low_95": 1912.3,
+        "high_95": 2328.4,
+        "alarm_within_2000": 0.6275
+      },
+      "mean_delay": {
+        "ring": 291.7,
+        "template": 115.8,
+        "silent_update": 302.1,
+        "ramp": 383.8,
+        "spread": 146.1,
+        "seasonal": 151.4
+      },
+      "found": {
+        "ring": 1.0,
+        "template": 1.0,
+        "silent_update": 0.9939,
+        "ramp": 1.0,
+        "spread": 1.0,
+        "seasonal": 1.0
+      }
+    },
+    "tuned_control_metrics": {
+      "clean": {
+        "streams": 400,
+        "false_alarms": 399,
+        "claims_per_false_alarm": 2261.1,
+        "low_95": 2039.2,
+        "high_95": 2483.0,
+        "alarm_within_2000": 0.595
+      },
+      "mean_delay": {
+        "ring": 304.8,
+        "template": 116.5,
+        "silent_update": 315.1,
+        "ramp": 385.6,
+        "spread": 147.8,
+        "seasonal": 151.6
+      },
+      "found": {
+        "ring": 1.0,
+        "template": 1.0,
+        "silent_update": 0.994,
+        "ramp": 1.0,
+        "spread": 1.0,
+        "seasonal": 1.0
+      }
+    },
+    "treatment_metrics": {
+      "clean": {
+        "streams": 400,
+        "false_alarms": 400,
+        "claims_per_false_alarm": 2078.6,
+        "low_95": 1874.9,
+        "high_95": 2282.3,
+        "alarm_within_2000": 0.5925
+      },
+      "mean_delay": {
+        "ring": 228.1,
+        "template": 110.8,
+        "silent_update": 496.0,
+        "ramp": 356.7,
+        "spread": 1030.7,
+        "seasonal": 115.1
+      },
+      "found": {
+        "ring": 1.0,
+        "template": 1.0,
+        "silent_update": 0.8918,
+        "ramp": 1.0,
+        "spread": 0.567,
+        "seasonal": 1.0
+      }
+    }
+  },
+  "tracking_artifacts_verified": true,
+  "resource_usage": {
+    "peak_rss_mb": 59.6,
+    "first_run_s": 0.74
+  },
+  "determinism_check": {
+    "matched": true,
+    "sha256": "768808f43e43c5d1ba41c3fdd97827ad9ce629d6d43a0157dc2da2bf1f19b345"
+  },
+  "verdict": "PASS"
+}
