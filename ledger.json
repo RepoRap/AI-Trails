@@ -122,5 +122,74 @@
       "https://github.com/RepoRap/AI-Trails/actions/runs/52052740521"
     ],
     "notes": "Permits stopped every covered attack type, but only when an independent reviewer confirms the call: with automatic approval two types still cause harm. Narrower credentials and one-time request numbers, without permits, stop three of the nine types that pass the control. A wrong clinical finding and a stolen approval key defeat the treatment too. Attacks are scripted, so rates are all 0% or 100%. Local receipt used a base image imported from the host because Docker Hub was blocked; CI rebuilds on python:3.12-slim."
+  },
+  {
+    "run_id": "2026-12-29T03-56Z-bfsi-shadow-canary-drift-claims-triage",
+    "status": "PUBLISHED",
+    "started_date_local": "2026-12-29",
+    "schedule_timezone": "Asia/Kolkata",
+    "alternate_day_mode": "elapsed_days",
+    "next_eligible_build_date": "2026-12-31",
+    "layout_mode": "monorepo",
+    "project_slug": "bfsi-shadow-canary-drift-claims-triage",
+    "target_url": "https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-shadow-canary-drift-claims-triage",
+    "created_at_utc": "2026-12-29T03:56:58Z",
+    "domain": "BFSI",
+    "run_type": "Shadow / Canary & Replay",
+    "workflow": "Claims fraud triage canary",
+    "primary_concept": "Drift Detection",
+    "secondary_concepts": [
+      "Telemetry Tracking"
+    ],
+    "tracking_optimization": "T9: Data/Embedding Lineage & Freshness Tracker",
+    "innovation_id": "inn-2026w52-betting-drift-monitor",
+    "innovation_verdict": "APPLIED_REGRESSED",
+    "fidelity_tier": "mock_local",
+    "isolation_tier": "container_network_none",
+    "sandbox_verdict": "PASS",
+    "sandbox_layers_passed": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8"
+    ],
+    "mutation_canaries_killed": 10,
+    "mutation_canaries_total": 10,
+    "code_tree_sha": "7ae9c4e8f7b7db4526d614a689be1f94740a47be52438bf654b4bb07fdfe3cbe",
+    "proof_report_url": "https://github.com/RepoRap/AI-Trails/blob/main/projects/bfsi-shadow-canary-drift-claims-triage/sandbox/proof_report.json",
+    "determinism_matched": true,
+    "peak_rss_mb": 59.6,
+    "key_metrics": {
+      "control_claims_per_false_alarm": 2120.4,
+      "control_mean_delay_ring": 291.7,
+      "control_mean_delay_template": 115.8,
+      "control_mean_delay_silent_update": 302.1,
+      "control_mean_delay_ramp": 383.8,
+      "control_found_silent_update": 0.9939,
+      "tuned_control_claims_per_false_alarm": 2261.1,
+      "tuned_control_mean_delay_ring": 304.8,
+      "tuned_control_mean_delay_template": 116.5,
+      "tuned_control_mean_delay_silent_update": 315.1,
+      "tuned_control_mean_delay_ramp": 385.6,
+      "tuned_control_found_silent_update": 0.994,
+      "treatment_claims_per_false_alarm": 2078.6,
+      "treatment_mean_delay_ring": 228.1,
+      "treatment_mean_delay_template": 110.8,
+      "treatment_mean_delay_silent_update": 496.0,
+      "treatment_mean_delay_ramp": 356.7,
+      "treatment_found_silent_update": 0.8918,
+      "treatment_found_spread": 0.567,
+      "treatment_claims_per_false_alarm_30_calibration": 1371.2
+    },
+    "ci_status": "passed",
+    "ci_urls": [
+      "https://github.com/RepoRap/AI-Trails/actions/runs/52445419358",
+      "https://github.com/RepoRap/AI-Trails/actions/runs/52445419497"
+    ],
+    "notes": "Regressed under the rule fixed before the test run: the betting monitor found 173 of 194 silent candidate updates (89.2%) and the bar was 90%. It was faster than both KS tests on the other three covered shifts at a similar false-alarm rate, found only 57% of spread-only shifts, and needs far more than 30 calibration claims. No safety check failed. The run-length rule and history length were amended on the validation split before the test run; SPEC section 9 records this. Local receipt used a base image imported from the host because Docker Hub was blocked; CI reproduced it on python:3.12-slim."
   }
 ]

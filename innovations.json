@@ -254,7 +254,7 @@
       "source_date": "2026-10",
       "supersedes": null,
       "score": 8,
-      "status": "QUEUED",
+      "status": "APPLIED_REGRESSED",
       "feasibility_tier": "native_cpu",
       "compatible_domains": [
         "BFSI",
@@ -272,9 +272,69 @@
       "treatment_definition": "SR e-detector with a predictable bounded bet",
       "expected_tradeoff": "Fewer false alarms when checked continuously; slower than a tuned test at one known change time.",
       "suggested_mutation_canary": "Let the bet see the current sample before wagering -> false-alarm test must fail.",
-      "applied_targets": [],
-      "empirical_verdict": null,
-      "measured_delta": null
+      "applied_targets": [
+        "https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-shadow-canary-drift-claims-triage"
+      ],
+      "empirical_verdict": "APPLIED_REGRESSED",
+      "measured_delta": {
+        "claims_per_false_alarm": [
+          2120.4,
+          2078.6
+        ],
+        "mean_delay_claims": {
+          "ring": [
+            291.7,
+            228.1
+          ],
+          "template": [
+            115.8,
+            110.8
+          ],
+          "silent_update": [
+            302.1,
+            496.0
+          ],
+          "ramp": [
+            383.8,
+            356.7
+          ],
+          "spread": [
+            146.1,
+            1030.7
+          ],
+          "seasonal": [
+            151.4,
+            115.1
+          ]
+        },
+        "found_rate": {
+          "ring": [
+            1.0,
+            1.0
+          ],
+          "template": [
+            1.0,
+            1.0
+          ],
+          "silent_update": [
+            0.9939,
+            0.8918
+          ],
+          "ramp": [
+            1.0,
+            1.0
+          ],
+          "spread": [
+            1.0,
+            0.567
+          ],
+          "seasonal": [
+            1.0,
+            1.0
+          ]
+        },
+        "format": "[control, treatment]"
+      }
     },
     {
       "id": "inn-2026w52-otel-genai-v0-1",
