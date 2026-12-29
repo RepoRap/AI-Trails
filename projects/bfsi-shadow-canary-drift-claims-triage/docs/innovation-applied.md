@@ -27,4 +27,4 @@ If `f` is fixed before the claim is seen and its clean average is known exactly,
 - The penalty in the column search was chosen here.
 - The baselines differ. The paper compares with monitors built on conformal p-values, not KS or PSI, so these results neither confirm nor contradict its claims.
 
-**Why the silent model change is hard.** It moves only the candidate's score, by less than half its usual spread. The KS test checks that column directly. The betting monitor first has to work out that this column matters.
+**Why the silent model change is hard.** It moves only the candidate's score, by about a fifth of its usual spread. The KS test checks that column directly. The betting monitor first has to work out that this column matters.
