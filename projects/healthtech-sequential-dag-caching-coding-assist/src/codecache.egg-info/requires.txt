@@ -1,7 +1,0 @@
-numpy==2.6.0
-pydantic==2.13.5
-
-[dev]
-pytest==9.1.1
-ruff==0.15.0
-mypy==2.3.1
