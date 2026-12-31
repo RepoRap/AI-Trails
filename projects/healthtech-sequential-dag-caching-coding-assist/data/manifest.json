@@ -1,0 +1,25 @@
+{
+ "seed": 42,
+ "note": "first 2000 notes of stream 0; other streams differ only in the stream number",
+ "splits": {
+  "train": {
+   "notes": 2000,
+   "sha256": "ef25f8a4d3a96a86a9983790b73b8ea6aa28e42a560284f9d3664a238b72e764"
+  },
+  "validation": {
+   "notes": 2000,
+   "sha256": "2e955ddbaaa61ccc1723e9fbe1ea5e3bc223e045828e470cfd9b73e9e930a7db"
+  },
+  "test": {
+   "notes": 2000,
+   "sha256": "f01a90a0012c9f8cd71307c1d4a25fa79c55964356cc4b1436258622d005d5a6"
+  }
+ },
+ "test_scenarios": {
+  "steady": "f01a90a0012c9f8cd71307c1d4a25fa79c55964356cc4b1436258622d005d5a6",
+  "lookalike_shift": "2eb169050c556774188dde967a5eed478f3c5699cdb2979df484e35551bb748e",
+  "varied_wording": "b6f0708e3e771b79ced57ebf33fe2d796412cc71fd6ac7e1b437054a7e5316ce",
+  "silent_update": "f01a90a0012c9f8cd71307c1d4a25fa79c55964356cc4b1436258622d005d5a6"
+ },
+ "sample_sha256": "0bafc8bdd7739c230c451d45d8461a63afc192cb7fb9da93945e5cdd8a5bbc7e"
+}

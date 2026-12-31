@@ -1,0 +1,58 @@
+[
+ {
+  "request_id": "train-0-00000",
+  "hospital": "north",
+  "patient_name": "Samuel Varkey",
+  "note": "Samuel Varkey DOB 01/10/1949 known case of elbow contusion, late effect advised rest",
+  "code": "SX-COEL.US"
+ },
+ {
+  "request_id": "train-0-00001",
+  "hospital": "north",
+  "patient_name": "Fatima Okafor",
+  "note": "MRN: 53300390 DOB 26/05/1991 proximal femur dislocation, first visit",
+  "code": "SX-DIHI.UA"
+ },
+ {
+  "request_id": "train-0-00002",
+  "hospital": "north",
+  "patient_name": "Ravi Okafor",
+  "note": "pt Ravi Okafor left hip contusion, sequela",
+  "code": "SX-COHI.LS"
+ },
+ {
+  "request_id": "train-0-00003",
+  "hospital": "north",
+  "patient_name": "Tomas Brandt",
+  "note": "Tomas Brandt, MRN 66614595 right knee sprain, initial encounter advised rest",
+  "code": "SX-SPKN.RA"
+ },
+ {
+  "request_id": "train-0-00004",
+  "hospital": "north",
+  "patient_name": "Ravi Varkey",
+  "note": "pt Ravi Varkey subsequent encounter, open cut of wrist",
+  "code": "SX-LAWR.UD"
+ },
+ {
+  "request_id": "train-0-00005",
+  "hospital": "north",
+  "patient_name": "Meera Okafor",
+  "note": "MRN: 99051141 DOB 18/06/2011 LEFT HAND BROKEN BONE, ACUTE PRESENTATION",
+  "code": "SX-FRHA.LA"
+ },
+ {
+  "request_id": "train-0-00006",
+  "hospital": "north",
+  "patient_name": "Ravi Novak",
+  "note": "LT ANKLE FRACTURE, SUBSEQUENT ENCOUNTER MEDS CONTINUED",
+  "code": "SX-FRAN.LD"
+ },
+ {
+  "request_id": "train-0-00007",
+  "hospital": "north",
+  "patient_name": "Samuel Moreau",
+  "note": "Samuel Moreau DOB 01/02/1986 known case of elbow contusion, initial encounter",
+  "code": "SX-COEL.UA"
+ }
+]
