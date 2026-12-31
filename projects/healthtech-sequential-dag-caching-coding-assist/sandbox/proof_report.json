@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-31T04-06Z-healthtech-sequential-dag-caching-coding-assist",
+  "generated_at_utc": "2026-12-31T04:06:43Z",
+  "layout_mode": "monorepo",
+  "target_repo": "RepoRap/AI-Trails",
+  "project_path": "projects/healthtech-sequential-dag-caching-coding-assist",
+  "five_axis_profile": {
+    "domain": "HealthTech",
+    "run_type": "R2 Sequential DAG / Pipeline",
+    "primary_concept": "Caching",
+    "secondary_concept": "PII/PHI/PCI De-identification Gateway",
+    "tracking": "T6 Unit Economics & SLA Burn-Rate Tracker",
+    "innovation_id": "inn-2026w52-semantic-cache-error-budget",
+    "source_url": "https://arxiv.org/abs/2611.02498"
+  },
+  "isolation_tier": "container_network_none",
+  "base_image": {
+    "name": "local/python-host-base:3.13",
+    "note": "minimal image imported from the build host's Python 3.13; Docker Hub was not reachable"
+  },
+  "fidelity_tier": "mock_local",
+  "code_tree_sha": "5e9b88af9776ef0acf56cbc1e78ca7da3de2755371f5b72ce172923cdec60669",
+  "dataset_manifest_sha256": "4cb4471482b28b07c3448c53ced4b4b199b8f6e84ae9a3931cf87137981fafca",
+  "benchmark_results_sha256": "884128f4d3a75e21c309157dc77bdcb165295b0af8f370f58b8118d93e816abe",
+  "layers": {
+    "L1": {
+      "title": "clean-room build and isolation probe",
+      "status": "PASS",
+      "seconds": 2.2,
+      "probe": "isolated"
+    },
+    "L2": {
+      "title": "lint, types, static guard",
+      "status": "PASS",
+      "seconds": 9.4
+    },
+    "L3": {
+      "title": "fresh export matches working tree",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "L4": {
+      "title": "tests, dataset hashes, determinism",
+      "status": "PASS",
+      "seconds": 21.3,
+      "pytest": "95 passed"
+    },
+    "L5": {
+      "title": "mutation canaries",
+      "status": "PASS",
+      "seconds": 49.0
+    },
+    "L6": {
+      "title": "command-line lifecycle and faults",
+      "status": "PASS",
+      "seconds": 8.7,
+      "checks": 17
+    },
+    "L7": {
+      "title": "control against treatment benchmark",
+      "status": "PASS",
+      "seconds": 220.3
+    },
+    "L8": {
+      "title": "receipt and README consistency",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  },
+  "mutation_canaries": [
+    {
+      "name": "coder_called_again_on_resume",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "coder_failure_serves_cached_answer",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "hospital_dropped_from_scope",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "side_of_body_ignored",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "leftover_identifiers_accepted",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "text_not_normalised",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "audits_left_out_of_cost",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "tuning_reads_test_split",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "audited_errors_not_in_ledger",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "bins_opened_without_margin",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "no_audits",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    }
+  ],
+  "kill_rate": 1.0,
+  "innovation_delta": {
+    "verdict": "APPLIED_REGRESSED",
+    "control_metrics": {
+      "steady": {
+        "saved": 0.27718,
+        "audits": 0.0,
+        "error": 0.00708,
+        "streams_over_budget": 0
+      },
+      "lookalike_shift": {
+        "saved": 0.35331,
+        "audits": 0.0,
+        "error": 0.01515,
+        "streams_over_budget": 3
+      },
+      "varied_wording": {
+        "saved": 0.0626,
+        "audits": 0.0,
+        "error": 0.00251,
+        "streams_over_budget": 0
+      },
+      "silent_update": {
+        "saved": 0.27718,
+        "audits": 0.0,
+        "error": 0.03469,
+        "streams_over_budget": 19
+      }
+    },
+    "tuned_control_metrics": {
+      "steady": {
+        "saved": 0.32307,
+        "audits": 0.0,
+        "error": 0.01724,
+        "streams_over_budget": 4
+      },
+      "lookalike_shift": {
+        "saved": 0.40799,
+        "audits": 0.0,
+        "error": 0.03248,
+        "streams_over_budget": 24
+      },
+      "varied_wording": {
+        "saved": 0.09253,
+        "audits": 0.0,
+        "error": 0.00525,
+        "streams_over_budget": 0
+      },
+      "silent_update": {
+        "saved": 0.32307,
+        "audits": 0.0,
+        "error": 0.0486,
+        "streams_over_budget": 24
+      }
+    },
+    "treatment_metrics": {
+      "steady": {
+        "saved": 0.24047,
+        "audits": 0.06158,
+        "error": 0.00725,
+        "streams_over_budget": 0
+      },
+      "lookalike_shift": {
+        "saved": 0.25626,
+        "audits": 0.06424,
+        "error": 0.00689,
+        "streams_over_budget": 0
+      },
+      "varied_wording": {
+        "saved": 0.15738,
+        "audits": 0.03964,
+        "error": 0.01014,
+        "streams_over_budget": 0
+      },
+      "silent_update": {
+        "saved": 0.21015,
+        "audits": 0.05415,
+        "error": 0.00833,
+        "streams_over_budget": 0
+      }
+    }
+  },
+  "tracking_artifacts_verified": true,
+  "resource_usage": {
+    "peak_rss_mb": 58.9,
+    "first_run_s": 1.11
+  },
+  "determinism_check": {
+    "matched": true,
+    "sha256": "5007e8c1497a35087c6ab8482699af880eaf64014c7c1e55ee52cf8ff2c969de"
+  },
+  "verdict": "PASS"
+}

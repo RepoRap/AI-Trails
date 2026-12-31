@@ -1,0 +1,387 @@
+{
+ "split": "test",
+ "seed": 42,
+ "budget": 0.02,
+ "notes_per_stream": 6000,
+ "fixed_threshold": 0.9,
+ "tuned_threshold": 0.87,
+ "covered": [
+  "steady",
+  "lookalike_shift"
+ ],
+ "scenarios": {
+  "steady": {
+   "streams": 24,
+   "identical_repeats": 0.2456,
+   "coder_error": 0.01561,
+   "arms": {
+    "exact": {
+     "saved": 0.23003,
+     "audits": 0.0,
+     "error": 0.0,
+     "late_error": 0.0,
+     "error_among_reused": 0.0,
+     "final_error_against_truth": 0.01561,
+     "chronic_error": 0.0,
+     "injury_error": 0.0,
+     "saved_ci95": 0.00467,
+     "worst_error": 0.0,
+     "streams_over_budget": 0
+    },
+    "fixed": {
+     "saved": 0.27718,
+     "audits": 0.0,
+     "error": 0.00708,
+     "late_error": 0.00901,
+     "error_among_reused": 0.02551,
+     "final_error_against_truth": 0.0206,
+     "chronic_error": 0.02034,
+     "injury_error": 0.0015,
+     "saved_ci95": 0.00355,
+     "worst_error": 0.01033,
+     "streams_over_budget": 0
+    },
+    "fixed_tuned": {
+     "saved": 0.32307,
+     "audits": 0.0,
+     "error": 0.01724,
+     "late_error": 0.02201,
+     "error_among_reused": 0.05335,
+     "final_error_against_truth": 0.02899,
+     "chronic_error": 0.04354,
+     "injury_error": 0.00618,
+     "saved_ci95": 0.0034,
+     "worst_error": 0.02217,
+     "streams_over_budget": 4
+    },
+    "per_query": {
+     "saved": 0.0335,
+     "audits": 0.0,
+     "error": 0.00097,
+     "late_error": 0.00099,
+     "error_among_reused": 0.02938,
+     "final_error_against_truth": 0.01638,
+     "chronic_error": 0.00122,
+     "injury_error": 0.00087,
+     "saved_ci95": 0.00148,
+     "worst_error": 0.00183,
+     "streams_over_budget": 0
+    },
+    "budget": {
+     "saved": 0.24047,
+     "audits": 0.06158,
+     "error": 0.00725,
+     "late_error": 0.00804,
+     "error_among_reused": 0.03001,
+     "final_error_against_truth": 0.01972,
+     "chronic_error": 0.00669,
+     "injury_error": 0.0075,
+     "saved_ci95": 0.00571,
+     "worst_error": 0.01267,
+     "streams_over_budget": 0
+    },
+    "budget_trust_identical": {
+     "saved": 0.31451,
+     "audits": 0.02863,
+     "error": 0.00849,
+     "late_error": 0.00942,
+     "error_among_reused": 0.02696,
+     "final_error_against_truth": 0.02085,
+     "chronic_error": 0.00746,
+     "injury_error": 0.00894,
+     "saved_ci95": 0.00353,
+     "worst_error": 0.01233,
+     "streams_over_budget": 0
+    }
+   }
+  },
+  "lookalike_shift": {
+   "streams": 24,
+   "identical_repeats": 0.3008,
+   "coder_error": 0.01638,
+   "arms": {
+    "exact": {
+     "saved": 0.26428,
+     "audits": 0.0,
+     "error": 0.0,
+     "late_error": 0.0,
+     "error_among_reused": 0.0,
+     "final_error_against_truth": 0.01638,
+     "chronic_error": 0.0,
+     "injury_error": 0.0,
+     "saved_ci95": 0.00544,
+     "worst_error": 0.0,
+     "streams_over_budget": 0
+    },
+    "fixed": {
+     "saved": 0.35331,
+     "audits": 0.0,
+     "error": 0.01515,
+     "late_error": 0.02517,
+     "error_among_reused": 0.04288,
+     "final_error_against_truth": 0.0274,
+     "chronic_error": 0.02576,
+     "injury_error": 0.00098,
+     "saved_ci95": 0.00326,
+     "worst_error": 0.022,
+     "streams_over_budget": 3
+    },
+    "fixed_tuned": {
+     "saved": 0.40799,
+     "audits": 0.0,
+     "error": 0.03248,
+     "late_error": 0.0525,
+     "error_among_reused": 0.07963,
+     "final_error_against_truth": 0.04249,
+     "chronic_error": 0.05344,
+     "injury_error": 0.00443,
+     "saved_ci95": 0.00305,
+     "worst_error": 0.04167,
+     "streams_over_budget": 24
+    },
+    "per_query": {
+     "saved": 0.04332,
+     "audits": 0.0,
+     "error": 0.00108,
+     "late_error": 0.00121,
+     "error_among_reused": 0.02505,
+     "final_error_against_truth": 0.01724,
+     "chronic_error": 0.00116,
+     "injury_error": 0.00097,
+     "saved_ci95": 0.00176,
+     "worst_error": 0.00233,
+     "streams_over_budget": 0
+    },
+    "budget": {
+     "saved": 0.25626,
+     "audits": 0.06424,
+     "error": 0.00689,
+     "late_error": 0.00732,
+     "error_among_reused": 0.02672,
+     "final_error_against_truth": 0.02108,
+     "chronic_error": 0.00714,
+     "injury_error": 0.00658,
+     "saved_ci95": 0.0072,
+     "worst_error": 0.01333,
+     "streams_over_budget": 0
+    },
+    "budget_trust_identical": {
+     "saved": 0.34874,
+     "audits": 0.02679,
+     "error": 0.00821,
+     "late_error": 0.00885,
+     "error_among_reused": 0.02351,
+     "final_error_against_truth": 0.02214,
+     "chronic_error": 0.00836,
+     "injury_error": 0.00802,
+     "saved_ci95": 0.00409,
+     "worst_error": 0.01517,
+     "streams_over_budget": 0
+    }
+   }
+  },
+  "varied_wording": {
+   "streams": 24,
+   "identical_repeats": 0.0307,
+   "coder_error": 0.0151,
+   "arms": {
+    "exact": {
+     "saved": 0.02874,
+     "audits": 0.0,
+     "error": 0.0,
+     "late_error": 0.0,
+     "error_among_reused": 0.0,
+     "final_error_against_truth": 0.0151,
+     "chronic_error": 0.0,
+     "injury_error": 0.0,
+     "saved_ci95": 0.00246,
+     "worst_error": 0.0,
+     "streams_over_budget": 0
+    },
+    "fixed": {
+     "saved": 0.0626,
+     "audits": 0.0,
+     "error": 0.00251,
+     "late_error": 0.00375,
+     "error_among_reused": 0.04026,
+     "final_error_against_truth": 0.01661,
+     "chronic_error": 0.00636,
+     "injury_error": 0.00084,
+     "saved_ci95": 0.00343,
+     "worst_error": 0.004,
+     "streams_over_budget": 0
+    },
+    "fixed_tuned": {
+     "saved": 0.09253,
+     "audits": 0.0,
+     "error": 0.00525,
+     "late_error": 0.0075,
+     "error_among_reused": 0.05703,
+     "final_error_against_truth": 0.01858,
+     "chronic_error": 0.01272,
+     "injury_error": 0.00202,
+     "saved_ci95": 0.004,
+     "worst_error": 0.007,
+     "streams_over_budget": 0
+    },
+    "per_query": {
+     "saved": 0.00228,
+     "audits": 0.0,
+     "error": 0.00046,
+     "late_error": 0.0005,
+     "error_among_reused": 0.20406,
+     "final_error_against_truth": 0.01549,
+     "chronic_error": 0.00053,
+     "injury_error": 0.00043,
+     "saved_ci95": 0.00025,
+     "worst_error": 0.00117,
+     "streams_over_budget": 0
+    },
+    "budget": {
+     "saved": 0.15738,
+     "audits": 0.03964,
+     "error": 0.01014,
+     "late_error": 0.01172,
+     "error_among_reused": 0.06426,
+     "final_error_against_truth": 0.02085,
+     "chronic_error": 0.01157,
+     "injury_error": 0.00952,
+     "saved_ci95": 0.00511,
+     "worst_error": 0.015,
+     "streams_over_budget": 0
+    },
+    "budget_trust_identical": {
+     "saved": 0.16317,
+     "audits": 0.03626,
+     "error": 0.01026,
+     "late_error": 0.01189,
+     "error_among_reused": 0.06281,
+     "final_error_against_truth": 0.02096,
+     "chronic_error": 0.01186,
+     "injury_error": 0.00956,
+     "saved_ci95": 0.00492,
+     "worst_error": 0.01417,
+     "streams_over_budget": 0
+    }
+   }
+  },
+  "silent_update": {
+   "streams": 24,
+   "identical_repeats": 0.2456,
+   "coder_error": 0.11205,
+   "arms": {
+    "exact": {
+     "saved": 0.23112,
+     "audits": 0.0,
+     "error": 0.02385,
+     "late_error": 0.04769,
+     "error_among_reused": 0.10323,
+     "final_error_against_truth": 0.08842,
+     "chronic_error": 0.02526,
+     "injury_error": 0.02321,
+     "saved_ci95": 0.00439,
+     "worst_error": 0.054,
+     "streams_over_budget": 12
+    },
+    "fixed": {
+     "saved": 0.27718,
+     "audits": 0.0,
+     "error": 0.03469,
+     "late_error": 0.06424,
+     "error_among_reused": 0.12535,
+     "final_error_against_truth": 0.08869,
+     "chronic_error": 0.05361,
+     "injury_error": 0.02668,
+     "saved_ci95": 0.00355,
+     "worst_error": 0.07267,
+     "streams_over_budget": 19
+    },
+    "fixed_tuned": {
+     "saved": 0.32307,
+     "audits": 0.0,
+     "error": 0.0486,
+     "late_error": 0.08474,
+     "error_among_reused": 0.15049,
+     "final_error_against_truth": 0.09225,
+     "chronic_error": 0.08255,
+     "injury_error": 0.03427,
+     "saved_ci95": 0.0034,
+     "worst_error": 0.09333,
+     "streams_over_budget": 24
+    },
+    "per_query": {
+     "saved": 0.03138,
+     "audits": 0.0,
+     "error": 0.00168,
+     "late_error": 0.0024,
+     "error_among_reused": 0.05532,
+     "final_error_against_truth": 0.11197,
+     "chronic_error": 0.0018,
+     "injury_error": 0.00163,
+     "saved_ci95": 0.00165,
+     "worst_error": 0.00467,
+     "streams_over_budget": 0
+    },
+    "budget": {
+     "saved": 0.21015,
+     "audits": 0.05415,
+     "error": 0.00833,
+     "late_error": 0.01019,
+     "error_among_reused": 0.03995,
+     "final_error_against_truth": 0.11251,
+     "chronic_error": 0.00667,
+     "injury_error": 0.00902,
+     "saved_ci95": 0.01047,
+     "worst_error": 0.013,
+     "streams_over_budget": 0
+    },
+    "budget_trust_identical": {
+     "saved": 0.30442,
+     "audits": 0.0255,
+     "error": 0.02954,
+     "late_error": 0.05151,
+     "error_among_reused": 0.09838,
+     "final_error_against_truth": 0.09412,
+     "chronic_error": 0.03092,
+     "injury_error": 0.02893,
+     "saved_ci95": 0.00488,
+     "worst_error": 0.05533,
+     "streams_over_budget": 17
+    }
+   }
+  }
+ },
+ "verdict": "APPLIED_REGRESSED",
+ "timing": {
+  "exact": {
+   "mean_us": 53.1,
+   "p95_us": 141.1
+  },
+  "fixed": {
+   "mean_us": 52.7,
+   "p95_us": 139.9
+  },
+  "fixed_tuned": {
+   "mean_us": 51.3,
+   "p95_us": 131.0
+  },
+  "per_query": {
+   "mean_us": 90.5,
+   "p95_us": 263.7
+  },
+  "budget": {
+   "mean_us": 85.2,
+   "p95_us": 244.9
+  },
+  "budget_trust_identical": {
+   "mean_us": 79.9,
+   "p95_us": 239.6
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.6.0",
+  "machine": "x86_64",
+  "cpus": 2
+ }
+}
