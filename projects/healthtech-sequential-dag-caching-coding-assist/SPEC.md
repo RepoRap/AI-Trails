@@ -42,7 +42,7 @@ At most **2% of all requests** may be answered from the cache with a code that d
 | `fixed` (control) | Similarity of at least 0.90 |
 | `fixed_tuned` | Lowest cut-off that keeps the average error within budget on validation streams |
 | `per_query` | Simplified vCache: an error curve per cached note, and a random share of doubtful reuses sent to the coder |
-| `budget` (treatment) | Error-budget controller, no tuning |
+| `budget` (treatment) | Error-budget controller, no tuning on labelled history |
 
 `fixed_tuned` is there so that the treatment is not credited with what tuning gives anyway. It needs labelled history that the treatment does not.
 
@@ -122,4 +122,8 @@ Audits count against the calls saved.
 
 ## 9. Amendments
 
-None yet.
+Made after trial runs on the validation split and before the test split was run for the first time. The verdict rule and the 2% budget did not change.
+
+- **Wording.** In the first generator only 3% of notes repeated an earlier one word for word, which left the per-note arm almost no history. Writers now use their usual wording 60% of the time, so about 25% of notes are repeats. The first version is kept as an extra scenario, `varied_wording`, which is reported but not covered. This change makes the treatment look worse, because audits also hit exact repeats.
+- **Curve settings.** The paper gives no minimum label count or caution level for its error curves. Nine combinations were tried on four validation streams per covered scenario. The one that saved the most calls was kept: 15 labels, no added caution. All but one combination saved between 23% and 26% of calls.
+- **Extra arm.** `budget_trust_identical` reuses the answer for identical text without auditing it. It is this project's own variant, was added after seeing validation results, and plays no part in the verdict.
