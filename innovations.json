@@ -148,7 +148,7 @@
       "source_date": "2026-11",
       "supersedes": null,
       "score": 8,
-      "status": "QUEUED",
+      "status": "APPLIED_REGRESSED",
       "feasibility_tier": "native_cpu",
       "compatible_domains": [
         "BFSI",
@@ -167,9 +167,67 @@
       "treatment_definition": "Risk-binned threshold set from an audited error ledger",
       "expected_tradeoff": "More hits at the same error budget; audits spend some of the savings.",
       "suggested_mutation_canary": "Skip the audit ledger update -> served-error bound test must fail.",
-      "applied_targets": [],
-      "empirical_verdict": null,
-      "measured_delta": null
+      "applied_targets": [
+        "https://github.com/RepoRap/AI-Trails/tree/main/projects/healthtech-sequential-dag-caching-coding-assist"
+      ],
+      "empirical_verdict": "APPLIED_REGRESSED",
+      "measured_delta": {
+        "calls_saved": {
+          "steady": [
+            0.27718,
+            0.24047
+          ],
+          "lookalike_shift": [
+            0.35331,
+            0.25626
+          ],
+          "varied_wording": [
+            0.0626,
+            0.15738
+          ],
+          "silent_update": [
+            0.27718,
+            0.21015
+          ]
+        },
+        "wrong_of_all_notes": {
+          "steady": [
+            0.00708,
+            0.00725
+          ],
+          "lookalike_shift": [
+            0.01515,
+            0.00689
+          ],
+          "varied_wording": [
+            0.00251,
+            0.01014
+          ],
+          "silent_update": [
+            0.03469,
+            0.00833
+          ]
+        },
+        "streams_over_budget_of_24": {
+          "steady": [
+            0,
+            0
+          ],
+          "lookalike_shift": [
+            3,
+            0
+          ],
+          "varied_wording": [
+            0,
+            0
+          ],
+          "silent_update": [
+            19,
+            0
+          ]
+        },
+        "format": "[control, treatment]"
+      }
     },
     {
       "id": "inn-2026w52-quantized-draft-kv",
