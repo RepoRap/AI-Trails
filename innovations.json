@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "last_radar_utc": "2026-12-25T08:45:00Z",
-  "last_digest": "innovation_digest/2026-W52.md",
+  "last_radar_utc": "2027-01-01T03:38:56Z",
+  "last_digest": "innovation_digest/2026-W53.md",
   "items": [
     {
       "id": "inn-2026w52-judge-corrected-assurance-ci",
@@ -509,6 +509,342 @@
       "score": 4,
       "status": "REJECTED",
       "reject_reason": "Built around code merges; no clear BFSI or HealthTech use."
+    },
+    {
+      "id": "inn-2026w53-memory-scope-receipts",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "ATLAS-Scope: authority receipts for actions driven by agent memory",
+      "summary": "Long-term memory carries information and receipt IDs, never authority. A receipt limits values, purpose, time and number of uses; a claim derived from several memories gets the intersection of their scopes; revoking a root receipt invalidates its descendants; the gateway rechecks all of it at dispatch.",
+      "mechanism_fingerprint": "memory-receipt+scope-intersection+descendant-revocation",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.40629",
+      "source_date": "2026-12-24",
+      "supersedes": null,
+      "score": 9,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "compatible_concepts": [
+        "RBAC & Access Isolation",
+        "Context Engineering",
+        "Prompt-Injection Defense & Privilege Separation"
+      ],
+      "baseline_definition": "Tool calls authorized by backend permissions alone, with memory text trusted as written",
+      "treatment_definition": "The same calls also need a live receipt whose scope covers every sensitive argument",
+      "expected_tradeoff": "Blocks actions whose only basis is a remembered note; some legitimate calls are refused when their source cannot be traced.",
+      "suggested_mutation_canary": "Use the union instead of the intersection when memories are merged -> scope-amplification test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-compaction-witness-gate",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "Witnessed-request gate: authorization that survives context compaction",
+      "summary": "User messages get a MAC witness on arrival. When the context is compacted, the witnessed messages are carried over word for word under a signed, counted commitment, and the tool policy is derived only from them. The agent may read the summary; the authorizer may not. Any mismatch yields an empty policy.",
+      "mechanism_fingerprint": "mac-witness+compaction-commitment+policy-from-witnessed-text",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2611.32194",
+      "source_date": "2026-11",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "compatible_concepts": [
+        "Context Engineering",
+        "Prompt-Injection Defense & Privilege Separation",
+        "RBAC & Access Isolation"
+      ],
+      "baseline_definition": "Tool policy derived from the compacted summary",
+      "treatment_definition": "Tool policy derived only from verified user messages",
+      "expected_tradeoff": "Stops text planted in documents from becoming policy through a summary; values the user leaves to a document are still unprotected.",
+      "suggested_mutation_canary": "Skip the message-count check -> dropped-message test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-kv-pressure-admission",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Inference Efficiency",
+      "title": "RampMeter: admit new agent sessions by expected KV-cache demand",
+      "summary": "Estimates KV demand as the sum over open sessions of size times probability of return, S(t) = sum w_s v_s, and holds only a new session's first call while S(t) + v_new exceeds the pool. Aims to prevent the state where evicted prefixes are recomputed, slowing calls and causing more evictions.",
+      "mechanism_fingerprint": "return-probability-weighted-kv-demand+first-call-admission",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.38927",
+      "source_date": "2026-12-23",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "cpu_micro_surrogate",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R3",
+        "R5",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "KV-Cache Sizing & Speculative Decode Sim",
+        "Rate Limiting & Load Shedding",
+        "Batching & Throughput"
+      ],
+      "baseline_definition": "First-come admission with least-recently-used prefix eviction",
+      "treatment_definition": "The same queue with new sessions held while expected KV demand exceeds the pool",
+      "expected_tradeoff": "Recovery after a burst instead of a lasting collapse; new sessions wait, a median of 22-35 minutes during bursts in the paper.",
+      "suggested_mutation_canary": "Count idle sessions as zero demand -> post-burst recovery test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-rasch-judge-abstention",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Evaluation & LLM-as-a-Judge",
+      "title": "The Ruler and the Judge: audit the human benchmark before ranking judges",
+      "summary": "Fits a many-facet ordinal Rasch-style model to the human ratings to see which differences they can support, calibrates each judge with its own thresholds on that scale, then returns selection, warning, refusal or abstention instead of always producing a ranking.",
+      "mechanism_fingerprint": "many-facet-rasch+judge-thresholds+abstaining-selection",
+      "source_type": "peer_reviewed_paper",
+      "source_url": "https://neurips.cc/virtual/2026/poster/139474",
+      "source_date": "2026-12-09",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R6",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "Calibration & Reliability",
+        "Multi-Judge Panel & Dissent Escalation",
+        "Eval & Test Harness"
+      ],
+      "baseline_definition": "Pick the judge with the highest correlation to mean human ratings",
+      "treatment_definition": "Pick a judge only where the human ratings can separate the systems; otherwise abstain",
+      "expected_tradeoff": "Fewer unsupported judge choices; more abstentions, and every item needs several human raters.",
+      "suggested_mutation_canary": "Ignore rater severity in the fit -> false-separation test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-necessity-precision-reward",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Post-Training & Alignment",
+      "title": "FORK: rubric reward that scores precision as well as coverage",
+      "summary": "Splits an answer into units, gives each rubric one unit of credit shared among the units that satisfy it, counts a unit as precise only if it is both necessary and correct, and trains on the F-beta mean of precision and rubric recall so padding stops paying.",
+      "mechanism_fingerprint": "rubric-recall+necessity-precision+fbeta-reward",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2610.33512",
+      "source_date": "2026-10",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "cpu_micro_surrogate",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R6",
+        "R7"
+      ],
+      "compatible_concepts": [
+        "Reward Hacking & KL/Goodhart Guard",
+        "DPO / GRPO / SimPO / KTO / ORPO"
+      ],
+      "baseline_definition": "Policy-gradient training on rubric coverage only",
+      "treatment_definition": "The same training on the F-beta of coverage and necessary-and-correct precision",
+      "expected_tradeoff": "Shorter, less padded answers for a small loss of coverage; depends on a grader that can judge necessity and correctness.",
+      "suggested_mutation_canary": "Give full credit to every duplicate unit -> padding-exploit test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-conformal-dependence-routing",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Observability, Drift & Auto-Optimization",
+      "title": "FactorRoute: conformal model routing that accounts for shared failures",
+      "summary": "Models the chance that several LLMs fail on the same query with a one-factor copula, orders models by how much each reduces joint failure, and sets the stopping point by split-conformal calibration. The risk bound holds even if the copula is wrong; a poor fit only costs money.",
+      "mechanism_fingerprint": "one-factor-copula+greedy-order+split-conformal-stop",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.12473",
+      "source_date": "2026-12-08",
+      "supersedes": null,
+      "score": 8,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI",
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R3",
+        "R5",
+        "R8"
+      ],
+      "compatible_concepts": [
+        "Economic Switching & Model Routing",
+        "Calibration & Reliability",
+        "Token-Aware Systems"
+      ],
+      "baseline_definition": "Conformal routing that assumes models fail independently",
+      "treatment_definition": "The same calibration with a fitted common failure factor",
+      "expected_tradeoff": "Lower cost at the same risk target; the bound covers the chosen set containing a right answer, not the answer returned, and needs calibration data like live traffic.",
+      "suggested_mutation_canary": "Calibrate on the routing design sample -> held-out risk test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-rbi-mrm-inventory-validation",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "BFSI & HealthTech Regulation & Safety",
+      "title": "RBI model risk management guidance 2026 as release and monitoring controls",
+      "summary": "Guidance dated 3 Dec 2026 for RBI-regulated entities, covering in-house and third-party models. Checkable points: no model in use outside the inventory (paras 20-23), independent validation before and after deployment (28-32), monitoring (36), tests for provider-driven updates (47), and AI-specific controls (48-59).",
+      "mechanism_fingerprint": "rbi-mrm-inventory+independent-validation+third-party-update-tests",
+      "source_type": "regulator_notification",
+      "source_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/MRMGUIDANCE0312202632D6A6E27E794381A0C63B8338258FE7.PDF",
+      "source_date": "2026-12-03",
+      "supersedes": null,
+      "score": 9,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "BFSI"
+      ],
+      "compatible_run_types": [
+        "R2",
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "compatible_concepts": [
+        "Policy-as-Code",
+        "Eval & Test Harness",
+        "Drift Detection"
+      ],
+      "baseline_definition": "Inventory kept as a spreadsheet with free-text sign-off",
+      "treatment_definition": "Use blocked unless the inventory entry, tier, independent validator and current validation check out",
+      "expected_tradeoff": "Auditable use of models, including silent vendor updates; more blocked releases, and passing the checks is not a compliance finding.",
+      "suggested_mutation_canary": "Let the developer also be the validator -> independence test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-hti5-voluntary-source-attributes",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "BFSI & HealthTech Regulation & Safety",
+      "title": "HTI-5 removes US model-card rules: keep source attributes as a local control",
+      "summary": "The ONC final rule (91 FR, 28 Oct 2026, effective 28 Dec 2026) removes source-attribute support, access and modification, and risk management for predictive decision support, 45 CFR 170.315(b)(11)(iv)-(vi). Hospitals that still want that evidence have to ask for it and check it themselves.",
+      "mechanism_fingerprint": "hti5-dsi-removal+local-source-attribute-gate",
+      "source_type": "regulator_notification",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-28/html/2026-21943.htm",
+      "source_date": "2026-10-28",
+      "supersedes": null,
+      "score": 7,
+      "status": "QUEUED",
+      "feasibility_tier": "native_cpu",
+      "compatible_domains": [
+        "HealthTech"
+      ],
+      "compatible_run_types": [
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "compatible_concepts": [
+        "Policy-as-Code",
+        "Structured Output & Citation Grounding"
+      ],
+      "baseline_definition": "Decision-support model enabled with no source attributes, as certification now allows",
+      "treatment_definition": "Model enabled only when a locally required set of source attributes is complete and current",
+      "expected_tradeoff": "Catches stale or undocumented models; adds work that certification no longer requires, and vendors may decline to supply the data.",
+      "suggested_mutation_canary": "Treat an empty attribute as present -> activation-block test must fail.",
+      "applied_targets": [],
+      "empirical_verdict": null,
+      "measured_delta": null
+    },
+    {
+      "id": "inn-2026w53-clean-state-escrow",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Harness, Context & Protocols",
+      "title": "Escrow: authorize tool calls on a clean fork of model state",
+      "summary": "Holds side-effecting calls and re-derives their targets on a model state that never saw untrusted data.",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.15274",
+      "source_date": "2026-12",
+      "supersedes": null,
+      "score": 7,
+      "status": "REJECTED",
+      "reject_reason": "Strong, but the pillar cap of two was reached, and its state pinning needs an SGLang plugin on a GPU. Reconsider if a harness slot opens."
+    },
+    {
+      "id": "inn-2026w53-attribution-validity-gates",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Observability, Drift & Auto-Optimization",
+      "title": "Three validity gates for agent failure attribution",
+      "summary": "Asks that an injected fault, the trace and the repair each be validated before scoring attribution.",
+      "source_type": "peer_reviewed_paper",
+      "source_url": "https://neurips.cc/virtual/2026/168156",
+      "source_date": "2026-12-11",
+      "supersedes": null,
+      "score": 5,
+      "status": "REJECTED",
+      "reject_reason": "Workshop paper on one pipeline and two synthetic tasks; by its own account two of the three gates were not established."
+    },
+    {
+      "id": "inn-2026w53-rag-mutation-testing",
+      "discovered_week": "2026-W53",
+      "discovered_at_utc": "2027-01-01T03:38:56Z",
+      "pillar": "Evaluation & LLM-as-a-Judge",
+      "title": "Mutation testing for RAG pipelines",
+      "summary": "Applies 13 faults across retrieval, context, generation and query, and measures the change in judged faithfulness.",
+      "source_type": "preprint",
+      "source_url": "https://arxiv.org/abs/2612.37218",
+      "source_date": "2026-12-22",
+      "supersedes": null,
+      "score": 5,
+      "status": "REJECTED",
+      "reject_reason": "32 queries on one corpus, with only fair agreement between judges (kappa 0.37), and builds here already run mutation canaries."
     }
   ]
 }
