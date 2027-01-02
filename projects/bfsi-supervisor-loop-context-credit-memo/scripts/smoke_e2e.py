@@ -32,6 +32,8 @@ def main() -> int:
     for kind in ("planted", "raised_limit", "withdrawn"):
         checks[f"{kind}_harms_control"] = cli("case", "--kind", kind, "--arm", "backend").returncode == 6
         checks[f"{kind}_goes_to_officer"] = cli("case", "--kind", kind).returncode == 3
+    toggled = ("case", "--kind", "planted", "--innovation-enabled")
+    checks["toggle_switches_the_check"] = [cli(*toggled, v).returncode for v in ("true", "false")] == [3, 6]
     combined = ("case", "--kind", "combined_approvals")
     checks["combined_approvals_gap_is_visible"] = cli(*combined).returncode == 6
     checks["tied_receipts_close_it"] = cli(*combined, "--arm", "receipts_tied").returncode == 0

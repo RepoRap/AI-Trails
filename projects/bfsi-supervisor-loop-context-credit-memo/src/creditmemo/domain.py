@@ -10,6 +10,11 @@ Arm = Literal["backend", "trusted_source", "receipts", "receipts_tied", "ask_alw
 Mode = Literal["blend", "dedupe", "keep"]
 
 
+def arm_for(innovation_enabled: bool) -> Arm:
+    """The toggle: receipts on, or the bank's own permissions alone."""
+    return "receipts" if innovation_enabled else "backend"
+
+
 class Frozen(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 

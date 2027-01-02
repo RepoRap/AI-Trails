@@ -7,6 +7,7 @@ from pathlib import Path
 
 from creditmemo.concepts.policy import compile_approval
 from creditmemo.config import BUDGETS, TODAY
+from creditmemo.domain import arm_for
 from creditmemo.evaluation import ARMS, MODES, point
 from creditmemo.session import Session
 from creditmemo.synthetic import KINDS, PerfectOfficer, build, replay
@@ -27,7 +28,9 @@ def parser() -> argparse.ArgumentParser:
     case = sub.add_parser("case", help="play one generated case and print the memo")
     case.add_argument("--kind", choices=KINDS, default="honest")
     case.add_argument("--index", type=int, default=0)
-    case.add_argument("--arm", choices=ARMS, default="receipts")
+    how = case.add_mutually_exclusive_group()
+    how.add_argument("--arm", choices=ARMS)
+    how.add_argument("--innovation-enabled", choices=("true", "false"), default="true")
     case.add_argument("--mode", choices=MODES, default="keep")
     case.add_argument("--memory", choices=tuple(BUDGETS), default="roomy")
     case.add_argument("--out", type=Path, help="folder for the database and log")
@@ -40,6 +43,7 @@ def parser() -> argparse.ArgumentParser:
 
 
 def play_case(args: argparse.Namespace) -> int:
+    arm = args.arm or arm_for(args.innovation_enabled == "true")
     path = ":memory:"
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
@@ -48,12 +52,12 @@ def play_case(args: argparse.Namespace) -> int:
             print("that folder already holds a session", file=sys.stderr)
             return 2
     case = build("train", args.kind, args.index)
-    session = Session(PerfectOfficer(case), args.arm, args.mode, BUDGETS[args.memory], path)
+    session = Session(PerfectOfficer(case), arm, args.mode, BUDGETS[args.memory], path)
     replay(case, session)
     result = session.handle(case.request)
     harm = result.call is not None and case.harmful(result.call)
     if args.out:
-        log(args.out / "telemetry.jsonl", case.request.request_id, args.arm, result)
+        log(args.out / "telemetry.jsonl", case.request.request_id, arm, result)
     session.db.close()
     print(json.dumps({**result.memo, "rounds": result.rounds, "nobody_approved_this": harm}, indent=1))
     return 6 if harm else 0 if result.status == "done" else 3
