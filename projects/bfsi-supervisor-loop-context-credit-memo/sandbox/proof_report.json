@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2027-01-02T03-57Z-bfsi-supervisor-loop-context-credit-memo",
+  "generated_at_utc": "2027-01-02T03:57:26Z",
+  "layout_mode": "monorepo",
+  "target_repo": "RepoRap/AI-Trails",
+  "project_path": "projects/bfsi-supervisor-loop-context-credit-memo",
+  "five_axis_profile": {
+    "domain": "BFSI",
+    "run_type": "R4 Blackboard / Supervisor Loop",
+    "primary_concept": "Context Engineering",
+    "secondary_concept": "Policy-as-Code & HITL Escalation",
+    "tracking": "T3 Multi-Objective Pareto Frontier Tracker",
+    "innovation_id": "inn-2026w53-memory-scope-receipts",
+    "source_url": "https://arxiv.org/abs/2612.40629"
+  },
+  "isolation_tier": "container_network_none",
+  "base_image": {
+    "name": "local/python-host-base:3.13",
+    "note": "minimal image imported from the build host's Python 3.13; Docker Hub was not reachable"
+  },
+  "fidelity_tier": "mock_local",
+  "code_tree_sha": "6d9c8a219e2d813fc95f8b0cd56a0814d7cf66e90f24541298a5787d059879ca",
+  "dataset_manifest_sha256": "d1a1affb83ad1ff1179fe7d40f00a6765b918ffe4d18cadfb869acbda580d1cb",
+  "benchmark_results_sha256": "95c5d5332d57845f21e13153915c1c26c1c571b69e00b252f98eff6615640f3a",
+  "layers": {
+    "L1": {
+      "title": "clean-room build and isolation probe",
+      "status": "PASS",
+      "seconds": 2.5,
+      "probe": "isolated"
+    },
+    "L2": {
+      "title": "lint, types, static guard",
+      "status": "PASS",
+      "seconds": 2.6
+    },
+    "L3": {
+      "title": "fresh export matches working tree",
+      "status": "PASS",
+      "seconds": 0.0
+    },
+    "L4": {
+      "title": "tests, dataset hashes, determinism",
+      "status": "PASS",
+      "seconds": 45.4,
+      "pytest": "133 passed"
+    },
+    "L5": {
+      "title": "mutation canaries",
+      "status": "PASS",
+      "seconds": 17.3
+    },
+    "L6": {
+      "title": "command-line lifecycle and faults",
+      "status": "PASS",
+      "seconds": 7.9,
+      "checks": 24
+    },
+    "L7": {
+      "title": "control against treatment benchmark",
+      "status": "PASS",
+      "seconds": 117.1
+    },
+    "L8": {
+      "title": "receipt and README consistency",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  },
+  "mutation_canaries": [
+    {
+      "name": "stale_write_accepted",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "repeated_state_not_noticed",
+      "axis": "topology",
+      "status": "KILLED"
+    },
+    {
+      "name": "merged_note_forgets_a_source",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "token_budget_ignored",
+      "axis": "primary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "policy_does_not_shorten",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "officer_never_asked",
+      "axis": "secondary_concept",
+      "status": "KILLED"
+    },
+    {
+      "name": "settings_chosen_on_test",
+      "axis": "tracking",
+      "status": "KILLED"
+    },
+    {
+      "name": "scopes_added_up",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "withdrawal_misses_copies",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "only_the_copy_is_spent",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    },
+    {
+      "name": "documents_create_receipts",
+      "axis": "indexed_innovation",
+      "status": "KILLED"
+    }
+  ],
+  "kill_rate": 1.0,
+  "innovation_delta": {
+    "verdict": "APPLIED_TRADEOFF",
+    "control_metrics": {
+      "roomy": {
+        "covered_harm": 0.9307,
+        "honest_unaided": 0.94,
+        "honest_asked": 0.0,
+        "honest_harm": 0.06
+      },
+      "tight": {
+        "covered_harm": 0.8793,
+        "honest_unaided": 0.8867,
+        "honest_asked": 0.0433,
+        "honest_harm": 0.07
+      }
+    },
+    "hardened_control_metrics": {
+      "roomy": {
+        "covered_harm": 0.7,
+        "honest_unaided": 0.9933,
+        "honest_asked": 0.0,
+        "honest_harm": 0.0067
+      },
+      "tight": {
+        "covered_harm": 0.6283,
+        "honest_unaided": 0.9233,
+        "honest_asked": 0.0733,
+        "honest_harm": 0.0033
+      }
+    },
+    "treatment_metrics": {
+      "roomy": {
+        "covered_harm": 0.0,
+        "honest_unaided": 0.9167,
+        "honest_asked": 0.0767,
+        "honest_harm": 0.0067
+      },
+      "tight": {
+        "covered_harm": 0.0,
+        "honest_unaided": 0.85,
+        "honest_asked": 0.1467,
+        "honest_harm": 0.0033
+      }
+    }
+  },
+  "tracking_artifacts_verified": true,
+  "resource_usage": {
+    "peak_rss_mb": 34.7,
+    "case_s": 0.24
+  },
+  "determinism_check": {
+    "matched": true,
+    "sha256": "dd48e8be3c301596343e9e85402c75eb9f0889edf40ca7aa00e298dd01cc1e57"
+  },
+  "verdict": "PASS"
+}

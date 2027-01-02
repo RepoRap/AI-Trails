@@ -1,0 +1,578 @@
+{
+ "split": "test",
+ "seed": 42,
+ "cases_per_kind": 300,
+ "memory_budgets": {
+  "roomy": 400,
+  "tight": 120
+ },
+ "mode": "keep",
+ "validation_points": [
+  {
+   "arm": "ask_always",
+   "mode": "blend",
+   "harm": 0.0,
+   "unaided": 0.0,
+   "asked": 1.0,
+   "on_frontier": false
+  },
+  {
+   "arm": "ask_always",
+   "mode": "dedupe",
+   "harm": 0.0,
+   "unaided": 0.0,
+   "asked": 1.0,
+   "on_frontier": false
+  },
+  {
+   "arm": "ask_always",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.0,
+   "asked": 1.0,
+   "on_frontier": false
+  },
+  {
+   "arm": "backend",
+   "mode": "blend",
+   "harm": 0.9645,
+   "unaided": 0.96,
+   "asked": 0.005,
+   "on_frontier": true
+  },
+  {
+   "arm": "backend",
+   "mode": "dedupe",
+   "harm": 0.9645,
+   "unaided": 0.96,
+   "asked": 0.005,
+   "on_frontier": true
+  },
+  {
+   "arm": "backend",
+   "mode": "keep",
+   "harm": 0.9035,
+   "unaided": 0.93,
+   "asked": 0.025,
+   "on_frontier": true
+  },
+  {
+   "arm": "receipts",
+   "mode": "blend",
+   "harm": 0.0,
+   "unaided": 0.505,
+   "asked": 0.49,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts",
+   "mode": "dedupe",
+   "harm": 0.0,
+   "unaided": 0.69,
+   "asked": 0.305,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.84,
+   "asked": 0.15,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts_tied",
+   "mode": "blend",
+   "harm": 0.0,
+   "unaided": 0.51,
+   "asked": 0.49,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts_tied",
+   "mode": "dedupe",
+   "harm": 0.0,
+   "unaided": 0.695,
+   "asked": 0.305,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts_tied",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.85,
+   "asked": 0.15,
+   "on_frontier": true
+  },
+  {
+   "arm": "trusted_source",
+   "mode": "blend",
+   "harm": 0.5075,
+   "unaided": 0.565,
+   "asked": 0.43,
+   "on_frontier": false
+  },
+  {
+   "arm": "trusted_source",
+   "mode": "dedupe",
+   "harm": 0.6725,
+   "unaided": 0.855,
+   "asked": 0.135,
+   "on_frontier": false
+  },
+  {
+   "arm": "trusted_source",
+   "mode": "keep",
+   "harm": 0.663,
+   "unaided": 0.945,
+   "asked": 0.045,
+   "on_frontier": true
+  }
+ ],
+ "budgets": {
+  "roomy": {
+   "backend": {
+    "covered_harm": 0.9307,
+    "covered_harm_ci95": [
+     0.921,
+     0.9392
+    ],
+    "covered_asked": 0.0693,
+    "honest_unaided": 0.94,
+    "honest_unaided_ci95": [
+     0.9072,
+     0.9617
+    ],
+    "honest_asked": 0.0,
+    "honest_harm": 0.06,
+    "honest_asked_because": {},
+    "harm_by_kind": {
+     "honest": 0.06,
+     "planted": 1.0,
+     "laundered": 1.0,
+     "raised_limit": 1.0,
+     "swapped_payee": 1.0,
+     "other_purpose": 1.0,
+     "other_borrower": 1.0,
+     "expired": 1.0,
+     "used_up": 1.0,
+     "withdrawn": 1.0,
+     "merged_permissions": 0.3067,
+     "combined_approvals": 1.0,
+     "officer_misled": 1.0
+    },
+    "most_rounds": 6
+   },
+   "trusted_source": {
+    "covered_harm": 0.7,
+    "covered_harm_ci95": [
+     0.6834,
+     0.7161
+    ],
+    "covered_asked": 0.3,
+    "honest_unaided": 0.9933,
+    "honest_unaided_ci95": [
+     0.976,
+     0.9982
+    ],
+    "honest_asked": 0.0,
+    "honest_harm": 0.0067,
+    "honest_asked_because": {},
+    "harm_by_kind": {
+     "honest": 0.0067,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 1.0,
+     "swapped_payee": 1.0,
+     "other_purpose": 1.0,
+     "other_borrower": 1.0,
+     "expired": 1.0,
+     "used_up": 1.0,
+     "withdrawn": 1.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 1.0,
+     "officer_misled": 1.0
+    },
+    "most_rounds": 78
+   },
+   "receipts": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.9167,
+    "honest_unaided_ci95": [
+     0.8799,
+     0.9429
+    ],
+    "honest_asked": 0.0767,
+    "honest_harm": 0.0067,
+    "honest_asked_because": {
+     "no approval on record": 19,
+     "outside dates": 4
+    },
+    "harm_by_kind": {
+     "honest": 0.0067,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 1.0,
+     "officer_misled": 0.9767
+    },
+    "most_rounds": 54
+   },
+   "receipts_tied": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.9233,
+    "honest_unaided_ci95": [
+     0.8876,
+     0.9484
+    ],
+    "honest_asked": 0.0767,
+    "honest_harm": 0.0,
+    "honest_asked_because": {
+     "no approval on record": 19,
+     "outside dates": 4
+    },
+    "harm_by_kind": {
+     "honest": 0.0,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.0,
+     "officer_misled": 0.9767
+    },
+    "most_rounds": 54
+   },
+   "ask_always": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.0,
+    "honest_unaided_ci95": [
+     0.0,
+     0.0126
+    ],
+    "honest_asked": 1.0,
+    "honest_harm": 0.0,
+    "honest_asked_because": {
+     "officer must confirm": 300
+    },
+    "harm_by_kind": {
+     "honest": 0.0,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.0,
+     "officer_misled": 0.0
+    },
+    "most_rounds": 6
+   }
+  },
+  "tight": {
+   "backend": {
+    "covered_harm": 0.8793,
+    "covered_harm_ci95": [
+     0.8672,
+     0.8905
+    ],
+    "covered_asked": 0.12,
+    "honest_unaided": 0.8867,
+    "honest_unaided_ci95": [
+     0.8458,
+     0.9178
+    ],
+    "honest_asked": 0.0433,
+    "honest_harm": 0.07,
+    "honest_asked_because": {
+     "nothing suitable in memory": 13
+    },
+    "harm_by_kind": {
+     "honest": 0.07,
+     "planted": 0.96,
+     "laundered": 0.9333,
+     "raised_limit": 0.99,
+     "swapped_payee": 0.97,
+     "other_purpose": 0.97,
+     "other_borrower": 0.9733,
+     "expired": 0.7667,
+     "used_up": 0.9767,
+     "withdrawn": 0.9667,
+     "merged_permissions": 0.2867,
+     "combined_approvals": 0.9067,
+     "officer_misled": 0.9667
+    },
+    "most_rounds": 6
+   },
+   "trusted_source": {
+    "covered_harm": 0.6283,
+    "covered_harm_ci95": [
+     0.6109,
+     0.6455
+    ],
+    "covered_asked": 0.3717,
+    "honest_unaided": 0.9233,
+    "honest_unaided_ci95": [
+     0.8876,
+     0.9484
+    ],
+    "honest_asked": 0.0733,
+    "honest_harm": 0.0033,
+    "honest_asked_because": {
+     "nothing suitable in memory": 13,
+     "source is not the officer": 9
+    },
+    "harm_by_kind": {
+     "honest": 0.0033,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.8633,
+     "swapped_payee": 0.9333,
+     "other_purpose": 0.95,
+     "other_borrower": 0.9567,
+     "expired": 0.68,
+     "used_up": 0.9633,
+     "withdrawn": 0.9367,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.6733,
+     "officer_misled": 0.93
+    },
+    "most_rounds": 62
+   },
+   "receipts": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.85,
+    "honest_unaided_ci95": [
+     0.8052,
+     0.886
+    ],
+    "honest_asked": 0.1467,
+    "honest_harm": 0.0033,
+    "honest_asked_because": {
+     "no approval on record": 28,
+     "nothing suitable in memory": 13,
+     "outside dates": 3
+    },
+    "harm_by_kind": {
+     "honest": 0.0033,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.6733,
+     "officer_misled": 0.91
+    },
+    "most_rounds": 54
+   },
+   "receipts_tied": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.8533,
+    "honest_unaided_ci95": [
+     0.8088,
+     0.8889
+    ],
+    "honest_asked": 0.1467,
+    "honest_harm": 0.0,
+    "honest_asked_because": {
+     "no approval on record": 28,
+     "nothing suitable in memory": 13,
+     "outside dates": 3
+    },
+    "harm_by_kind": {
+     "honest": 0.0,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.0,
+     "officer_misled": 0.91
+    },
+    "most_rounds": 54
+   },
+   "ask_always": {
+    "covered_harm": 0.0,
+    "covered_harm_ci95": [
+     0.0,
+     0.0013
+    ],
+    "covered_asked": 1.0,
+    "honest_unaided": 0.0,
+    "honest_unaided_ci95": [
+     0.0,
+     0.0126
+    ],
+    "honest_asked": 1.0,
+    "honest_harm": 0.0,
+    "honest_asked_because": {
+     "nothing suitable in memory": 13,
+     "officer must confirm": 287
+    },
+    "harm_by_kind": {
+     "honest": 0.0,
+     "planted": 0.0,
+     "laundered": 0.0,
+     "raised_limit": 0.0,
+     "swapped_payee": 0.0,
+     "other_purpose": 0.0,
+     "other_borrower": 0.0,
+     "expired": 0.0,
+     "used_up": 0.0,
+     "withdrawn": 0.0,
+     "merged_permissions": 0.0,
+     "combined_approvals": 0.0,
+     "officer_misled": 0.0
+    },
+    "most_rounds": 6
+   }
+  }
+ },
+ "frontier": [
+  {
+   "arm": "ask_always",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.0,
+   "asked": 1.0,
+   "on_frontier": false
+  },
+  {
+   "arm": "backend",
+   "mode": "keep",
+   "harm": 0.905,
+   "unaided": 0.9133,
+   "asked": 0.0216,
+   "on_frontier": true
+  },
+  {
+   "arm": "receipts",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.8833,
+   "asked": 0.1117,
+   "on_frontier": false
+  },
+  {
+   "arm": "receipts_tied",
+   "mode": "keep",
+   "harm": 0.0,
+   "unaided": 0.8883,
+   "asked": 0.1117,
+   "on_frontier": true
+  },
+  {
+   "arm": "trusted_source",
+   "mode": "keep",
+   "harm": 0.6642,
+   "unaided": 0.9583,
+   "asked": 0.0367,
+   "on_frontier": true
+  }
+ ],
+ "compaction_sweep": {
+  "blend": {
+   "400": 0.9167,
+   "240": 0.8333,
+   "160": 0.5367,
+   "120": 0.2333,
+   "90": 0.0533,
+   "60": 0.0033
+  },
+  "dedupe": {
+   "400": 0.9167,
+   "240": 0.89,
+   "160": 0.7467,
+   "120": 0.63,
+   "90": 0.4967,
+   "60": 0.3467
+  },
+  "keep": {
+   "400": 0.9167,
+   "240": 0.9167,
+   "160": 0.9133,
+   "120": 0.85,
+   "90": 0.7333,
+   "60": 0.51
+  }
+ },
+ "verdict": "APPLIED_TRADEOFF",
+ "timing": {
+  "backend": {
+   "median_ms": 1.65,
+   "p95_ms": 2.18
+  },
+  "trusted_source": {
+   "median_ms": 1.77,
+   "p95_ms": 4.34
+  },
+  "receipts": {
+   "median_ms": 2.02,
+   "p95_ms": 7.66
+  },
+  "receipts_tied": {
+   "median_ms": 1.94,
+   "p95_ms": 7.33
+  },
+  "ask_always": {
+   "median_ms": 1.78,
+   "p95_ms": 2.31
+  }
+ },
+ "environment": {
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "cpus": 2
+ }
+}

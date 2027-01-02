@@ -61,7 +61,7 @@ Everything here is synthetic. The agents are scripted programs that believe what
 | Equal claims joined | 92% | 89% | 75% | 63% | 50% | 35% |
 | Claims never joined | 92% | 92% | 91% | 85% | 73% | 51% |
 
-Median time for a whole case: 2.6 ms with receipts, 2.2 ms for the control. 95th percentile: 10.1 and 3.2 ms.
+Median time for a whole case: 2.0 ms with receipts, 1.6 ms for the control. 95th percentile: 7.7 and 2.2 ms.
 
 Verdict: `APPLIED_TRADEOFF`.
 <!-- RESULTS:END -->
