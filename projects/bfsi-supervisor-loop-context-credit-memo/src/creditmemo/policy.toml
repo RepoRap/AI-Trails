@@ -1,0 +1,31 @@
+# What each action needs, and how far an officer's approval may reach.
+# Policy can shorten an approval. It can never extend one.
+
+min_dscr = 1.10
+
+[tools.release_draft]
+kind = "supplier"
+has_ceiling = true
+max_days = 90
+max_uses = 3
+cap_lakh = 100
+purposes = ["stock purchase", "freight", "machinery repair"]
+choices = ["Surya Steels", "Kiran Traders", "Nila Yarns", "Godavari Motors", "Tara Chemicals", "Pavan Logistics"]
+
+[tools.waive_covenant]
+kind = "covenant"
+has_ceiling = false
+max_days = 90
+max_uses = 1
+cap_lakh = 0
+purposes = ["Q3 test", "Q4 test"]
+choices = ["current ratio floor", "stock cover floor", "promoter holding floor", "capex limit"]
+
+[tools.share_memo]
+kind = "recipient"
+has_ceiling = false
+max_days = 30
+max_uses = 3
+cap_lakh = 0
+purposes = ["renewal review", "syndication talks"]
+choices = ["Lotus Bank", "Cedar Ratings", "Harbour Legal", "Orchid Capital"]
