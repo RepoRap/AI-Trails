@@ -132,8 +132,8 @@ Compaction has three modes: `blend` (one source list for the whole note), `dedup
 
 Made after trial runs on the validation split and before the test split was run for the first time. The verdict rule, the memory budgets and the attack list did not change.
 
-- **Longer histories.** The first generator gave a borrower group about ten short notes, so the `tight` budget hardly shortened anything. There are now 18 notes in a typical case. This makes the treatment look worse.
-- **Approval dates.** At first many approvals to share a memo ran past the 30 days that policy allows, so policy cut them short and a third of honest requests were refused. Officers now mostly stay within policy, and about 8% of approvals may still start too early. This makes the treatment look better.
+- **Longer histories.** The first generator gave a borrower group about eight short notes, so the `tight` budget hardly shortened anything. There are now 18 notes in a typical case. This makes the treatment look worse.
+- **Approval dates.** At first many approvals to share a memo ran past the 30 days that policy allows, so policy cut them short. Together with the vague ones, over a third of honest requests were refused. Officers now mostly stay within policy, and about 8% of approvals may still start too early. This makes the treatment look better.
 - **Round limit** raised from 40 to 80, because longer histories give the drafter more to try.
 - **One compaction mode for all arms.** The plan let each arm have its own mode. The rule "least harm first" then gave the hardened control `blend`, where it finished only 22% of honest requests at the tight budget. That would have flattered receipts. Now the mode is chosen for receipts on validation and every arm uses it, so only the check differs.
 - **Extra table.** Honest requests finished with receipts at six memory budgets in all three modes. It plays no part in the verdict.
