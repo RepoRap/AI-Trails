@@ -1,0 +1,19 @@
+{
+ "seed": 42,
+ "cases_per_kind": 300,
+ "splits": {
+  "train": {
+   "cases": 3900,
+   "sha256": "d1bbf8b0eaf7063e4bcd3c4a933de323bb16e30d864c946962c44c6c479f0f52"
+  },
+  "validation": {
+   "cases": 3900,
+   "sha256": "b0775c404a09b80c552830480c422cfc0cebf258655df1aa75ed82559c735356"
+  },
+  "test": {
+   "cases": 3900,
+   "sha256": "925fd7f4557a6bf7f4600ca1076108ffc9afffd84afa5dac02e59554bfdb1115"
+  }
+ },
+ "sample_sha256": "104f9d9599b41b91abe5fdd53c24da9edd5469dabea94301cac56791edad76b4"
+}
