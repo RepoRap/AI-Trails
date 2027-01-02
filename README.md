@@ -6,6 +6,7 @@ AI Tools Explored for BFSI and HealthTech Vertical for Interpretability
 
 | Date | Project | Domain | Innovation | Result | CI |
 |---|---|---|---|---|---|
+| 2027-01-02 | [bfsi-supervisor-loop-context-credit-memo](https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-supervisor-loop-context-credit-memo) | BFSI | `inn-2026w53-memory-scope-receipts` | APPLIED_TRADEOFF | passed |
 | 2026-12-31 | [healthtech-sequential-dag-caching-coding-assist](https://github.com/RepoRap/AI-Trails/tree/main/projects/healthtech-sequential-dag-caching-coding-assist) | HealthTech | `inn-2026w52-semantic-cache-error-budget` | APPLIED_REGRESSED | passed |
 | 2026-12-29 | [bfsi-shadow-canary-drift-claims-triage](https://github.com/RepoRap/AI-Trails/tree/main/projects/bfsi-shadow-canary-drift-claims-triage) | BFSI | `inn-2026w52-betting-drift-monitor` | APPLIED_REGRESSED | passed |
 | 2026-12-27 | [healthtech-hub-spoke-rbac-prior-auth-review](https://github.com/RepoRap/AI-Trails/tree/main/projects/healthtech-hub-spoke-rbac-prior-auth-review) | HealthTech | `inn-2026w52-execution-bound-permits` | APPLIED_TRADEOFF | passed |
@@ -21,7 +22,7 @@ Latest digest: [innovation_digest/2026-W53.md](innovation_digest/2026-W53.md)
 
 | Innovation | Pillar | Score | Status |
 |---|---|---|---|
-| [ATLAS-Scope: authority receipts for actions driven by agent memory](https://arxiv.org/abs/2612.40629) | Harness, Context & Protocols | 9 | QUEUED |
+| [ATLAS-Scope: authority receipts for actions driven by agent memory](https://arxiv.org/abs/2612.40629) | Harness, Context & Protocols | 9 | APPLIED_TRADEOFF |
 | [RBI model risk management guidance 2026 as release and monitoring controls](https://rbidocs.rbi.org.in/rdocs/Content/PDFs/MRMGUIDANCE0312202632D6A6E27E794381A0C63B8338258FE7.PDF) | BFSI & HealthTech Regulation & Safety | 9 | QUEUED |
 | [Witnessed-request gate: authorization that survives context compaction](https://arxiv.org/abs/2611.32194) | Harness, Context & Protocols | 8 | QUEUED |
 | [RampMeter: admit new agent sessions by expected KV-cache demand](https://arxiv.org/abs/2612.38927) | Inference Efficiency | 8 | QUEUED |
